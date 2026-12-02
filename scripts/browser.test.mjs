@@ -209,8 +209,10 @@ test("narrow screens: the chosen system's summary and case study link follow the
         assert.ok(action && action.bottom <= limit, `${width}×${height}: the case study link is below the screen`);
         assert.ok(await page.evaluate(visible("#work-procbeacon [data-open-file]")), "the quick look shows");
       }
-      // The stack comes after what was chosen, never between.
-      assert.ok(await page.evaluate(`document.querySelector("[data-wb-stage]").getBoundingClientRect().top > document.getElementById("work-procbeacon").getBoundingClientRect().top`));
+      // The stack sits right below the view switch that changes it, above the tiles: never
+      // between a tile and what it chose.
+      const order = await page.evaluate(`(() => { const box = (el) => el.getBoundingClientRect(); const stage = box(document.querySelector("[data-wb-stage]")); return { mode: box(document.querySelector("[data-wb-mode]")).bottom, stageTop: stage.top, stageBottom: stage.bottom, tiles: box(document.querySelector(".wb-list")).top, file: box(document.getElementById("work-procbeacon")).top }; })()`);
+      assert.ok(order.mode <= order.stageTop && order.stageBottom <= order.tiles && order.tiles < order.file, `${width}×${height}: the switch, then the stack, then the tiles and what they chose: ${JSON.stringify(order)}`);
     });
   }
 });
@@ -2152,7 +2154,10 @@ test("universe: a project is selected on its node, its label, the list or a rela
       assert.deepEqual(links, want, `${key}: its case study, store and source, and nothing more`);
       assert.ok(await page.evaluate(`!!document.querySelector('[data-uv-actions] [data-open-file="${key}"]')`), `${key}: a quick look`);
     }
-    for (const key of ["flowbank", "procbeacon", "orbit"]) {
+    // A project without a configured public repository never shows a GitHub link.
+    const privateKeys = ALL_KEYS.filter((key) => !config.projects[key].repository);
+    assert.ok(privateKeys.includes("flowbank") && privateKeys.includes("orbit"), "FlowBank One and Orbit are private");
+    for (const key of privateKeys) {
       await page.evaluate(`document.querySelector('.uv-item[data-uv-key="${key}"]').click()`);
       assert.equal(await page.evaluate(`document.querySelectorAll('[data-uv-actions] a[href*="github.com"]').length`), 0, `${key}: no GitHub link`);
     }
@@ -2501,7 +2506,7 @@ test("universe: five engineering domains, as configured: the filters, the list's
     // FlowBank One: its engineering domain, with its status still its own.
     await page.click('.uv-item[data-uv-key="flowbank"]');
     assert.match(await page.evaluate(`document.querySelector("[data-uv-kicker]").textContent`), /^Backend & data/);
-    assert.match(await page.evaluate(`document.querySelector("[data-uv-meta]").textContent`), /In development/);
+    assert.match(await page.evaluate(`document.querySelector("[data-uv-meta]").textContent`), /Learning project/);
     await page.click('[data-uv-filter="backend"]');
     assert.deepEqual(await page.evaluate(`[...document.querySelectorAll(".uv-node:not(.is-out)")].map((node) => node.dataset.key)`), ["flowbank"], "Backend & data holds FlowBank One");
     assert.deepEqual(page.errors(), []);

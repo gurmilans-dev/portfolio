@@ -142,8 +142,8 @@ export const siteConfig = {
       // infra/observability/prometheus/prometheus.yml and grafana/dashboards/*.json,
       // .github/workflows/ci.yml, frontend/e2e/*.spec.ts (Playwright).
       extraTech: ["Docker Compose", "Testcontainers", "Flyway", "Spring Modulith", "Micrometer", "Prometheus", "Grafana", "GitHub Actions", "Playwright"],
-      status: "In development",
-      statusClass: "badge-development",
+      status: "Learning project",
+      statusClass: "badge-learning",
       caseStudy: "flowbank-one.html",
       shareCard: "assets/social/flowbank-one.png", // scripts/social-cards.mjs
       // Private for now. Paste the public GitHub URL here when the repository is published.
@@ -151,7 +151,7 @@ export const siteConfig = {
       demo: "",
       meta: {
         role: "Sole developer",
-        context: "Learning project · simulated bank",
+        context: "Simulated bank",
         focus: "Ledger · concurrency · idempotency",
         evidence: "355 backend tests · measured load tests"
       },
@@ -238,8 +238,9 @@ export const siteConfig = {
       statusClass: "badge-development",
       caseStudy: "procbeacon.html",
       shareCard: "assets/social/procbeacon.png", // scripts/social-cards.mjs
-      // Private for now. Paste the public GitHub URL here when the repository is published.
-      repository: "",
+      // .github/workflows/ci.yml: restore, Release build and dotnet test on windows-2025.
+      extraTech: ["GitHub Actions"],
+      repository: "https://github.com/gurmilans-dev/ProcBeacon",
       demo: "",
       meta: {
         role: "Sole developer",
@@ -270,7 +271,7 @@ export const siteConfig = {
             ["Trade-off", "A process that cannot be opened or read is never offered an action, even when ending it would be harmless."]
           ]
         },
-        evidence: "438 automated tests, run in a Release build: 69 core, 108 Windows-layer and 261 application tests, the native ones against fixture processes the tests start and end themselves.",
+        evidence: "Public repository under Apache 2.0. 438 automated tests, run in a Release build: 69 core, 108 Windows-layer and 261 application tests, the native ones against fixture processes the tests start and end themselves. GitHub Actions builds and tests it on Windows.",
         boundary: "Packaged as an unsigned preview, 0.1.0-preview.1, but not distributed. The interface is Italian."
       },
       primaryImage: "assets/procbeacon/procbeacon-ports.png",
@@ -305,15 +306,15 @@ export const siteConfig = {
       // backend/src/modules/ai/provider/groq.client.js (the public repository).
       extraTech: ["Groq"],
       // Maturity only; whether the source is public is shown beside it ("Public source").
-      status: "Runs locally",
-      statusClass: "badge-local",
+      status: "Academic project",
+      statusClass: "badge-academic",
       caseStudy: "maintops.html",
       shareCard: "assets/social/maintops.png", // scripts/social-cards.mjs
       repository: "https://github.com/gurmilans-dev/maintops-public",
       demo: "",
       meta: {
         role: "End-to-end developer",
-        context: "Single organization",
+        context: "University project · one organization",
         focus: "Workflow · SLA · authorization · optional AI",
         evidence: "Public repository · frontend and backend test suites"
       },
@@ -393,21 +394,21 @@ export const siteConfig = {
       title: "Gurmat Saanj",
       shortTitle: "Gurmat Saanj",
       category: "Real-time shared reading system",
-      lead: "A system deployed at a local Gurdwara that follows live Punjabi recitation, matches recognized phrases against known Gurbani, and holds a projector and connected viewers on the same line.",
+      lead: "A real-time shared Gurbani reading system, originally built for use at a local Gurdwara: it follows live Punjabi recitation, matches recognized phrases against known Gurbani, and holds a projector and connected viewers on the same line.",
       tech: "React · Node.js · Web Speech API · Transformers.js · BaniDB",
       // frontend/src/services/semanticSearch.js (onnxruntime-web, WebAssembly backend).
       extraTech: ["ONNX Runtime"],
-      status: "Deployed",
-      statusClass: "badge-deployed",
+      status: "Community project",
+      statusClass: "badge-community",
       caseStudy: "gurmat-saanj.html",
       shareCard: "assets/social/gurmat-saanj.png", // scripts/social-cards.mjs
       repository: "https://github.com/gurmilans-dev/gurmatsaanj",
       demo: "",
       meta: {
         role: "End-to-end developer",
-        context: "Community application",
+        context: "Built for a local Gurdwara",
         focus: "Speech matching · shared session state",
-        evidence: "Deployed at a local Gurdwara"
+        evidence: "Built for and used at a local Gurdwara"
       },
       system: {
         head: "Following live Gurbani recitation, line by line.",
@@ -416,7 +417,7 @@ export const siteConfig = {
           ["Projector + phones", "Projector, editor and phone viewers. Font, size, language and translation stay local to each device."],
           ["Speech → match", "Kirtan and Katha modes: Web Speech output is normalized, matched and scored against BaniDB. Editor control transfers only on approval."],
           ["Known text only", "Known BaniDB text only. Raw transcript text never reaches the display."],
-          ["Deployed", "Deployed at a local Gurdwara. 447 automated tests; phones pair with expiring codes and their own device tokens."]
+          ["447 tests · pairing", "447 automated tests; phones pair with expiring codes and their own device tokens. It was built for, and used at, a local Gurdwara."]
         ],
         architecture: [
           ["React interface", "Projector · editor · viewers"],
@@ -432,7 +433,7 @@ export const siteConfig = {
             ["Trade-off", "Uncertain input sometimes holds rather than advances."]
           ]
         },
-        evidence: "Deployed at a local Gurdwara: one shared projector, and phones that join by QR or session code to read along. 447 automated tests across the backend and frontend.",
+        evidence: "Used at a local Gurdwara with one shared projector and phones that joined by QR or session code to read along. 447 automated tests across the backend and frontend.",
         boundary: "Recognition accuracy has not been measured yet, and speech recognition depends on the browser."
       },
       primaryImage: "assets/gurmat/gurmat-projector-output.png",
@@ -503,8 +504,8 @@ export const siteConfig = {
       // deploy/staging/compose.yml, .github/workflows/ci.yml and deploy-staging.yml,
       // playwright.config.js with e2e/critical/*.spec.js.
       extraTech: ["Groq", "Ollama", "Docker Compose", "GitHub Actions", "Playwright"],
-      status: "Not launched",
-      statusClass: "badge-local",
+      status: "Academic project",
+      statusClass: "badge-academic",
       caseStudy: "opssemble.html",
       shareCard: "assets/social/opssemble.png", // scripts/social-cards.mjs
       repository: "",
@@ -517,7 +518,7 @@ export const siteConfig = {
       },
       system: {
         head: "Which parts of an event aren't ready, and why.",
-        intro: "Opssemble started as my university final project: an application for running live events. Areas hold tasks, problems on site become exceptions with a severity, and readiness is computed from what is still open.",
+        intro: "Opssemble was my university final project: an application for running live events. Areas hold tasks, problems on site become exceptions with a severity, and readiness is computed from what is still open.",
         layers: [
           ["Readiness dashboard", "React and MUI. Readiness, blockers and open exceptions per area, a mobile My Shift queue, and QR area workspaces for on-site staff."],
           ["Role on every write", "Fastify feature modules. Owner, coordinator, operator and viewer are checked server-side on every write; event-scoped Server-Sent Events push changes live."],
@@ -616,8 +617,8 @@ export const siteConfig = {
       // server/src/swagger.ts (OpenAPI 3.0.3, served by Swagger UI), docker-compose.yml (MySQL),
       // .github/workflows/ci.yml (quality, test and e2e jobs), client/playwright.config.ts.
       extraTech: ["OpenAPI", "Docker Compose", "GitHub Actions", "Playwright"],
-      status: "Runs locally",
-      statusClass: "badge-local",
+      status: "Personal project",
+      statusClass: "badge-personal",
       caseStudy: "",
       repository: "https://github.com/gurmilans-dev/esamarea",
       demo: "",
@@ -699,20 +700,20 @@ export const siteConfig = {
       also: 9,
       title: "Orbit",
       shortTitle: "Orbit",
-      category: "Installable planning app · in development",
-      lead: "A personal planning app for appointments with reminders, today, an inbox, a weekly and monthly planner, habits, goals and projects. It works offline first and synchronizes once you sign in.",
+      category: "Installable planning app",
+      lead: "A personal planning app I use every day: appointments with reminders, today, an inbox, a weekly and monthly planner, habits, goals and projects. It works offline first and synchronizes once you sign in.",
       summary: "Offline-first planner for appointments, tasks and goals, with sync and reminders.",
       tech: "React · TypeScript · Node.js · MySQL · PWA",
       // tests/e2e/*.spec.ts (Playwright, with AxeBuilder in part of the suite), compose.yaml (MySQL, Mailpit),
       // .github/workflows/ci.yml.
       extraTech: ["Playwright", "axe-core", "Docker Compose", "GitHub Actions"],
-      status: "In development",
-      statusClass: "badge-development",
+      status: "Personal use",
+      statusClass: "badge-personal-use",
       caseStudy: "",
       // Private for now. Paste the public GitHub URL here when the repository is published.
       repository: "",
       demo: "",
-      meta: { role: "Sole developer", context: "Personal product" },
+      meta: { role: "Sole developer", context: "Installable web app" },
       system: {
         head: "Planning that keeps working offline.",
         intro: "Everything is saved on the device first. Optional verified accounts add synchronization through a Node, TypeScript and MySQL backend, and the app installs as a progressive web app, in English or Italian.",
@@ -730,7 +731,7 @@ export const siteConfig = {
           ]
         },
         evidence: "Unit, end-to-end and installed-app suites with Vitest and Playwright. Part of the end-to-end suite also runs automated axe checks against WCAG A and AA rules, which catch many problems but are not a manual accessibility audit.",
-        boundary: "Not released, and push notifications have not been tested on real phones."
+        boundary: ""
       },
       primaryImage: "assets/orbit/orbit-today.png",
       primaryImageAvif: "assets/orbit/orbit-today.avif",
@@ -745,20 +746,20 @@ export const siteConfig = {
       title: "Alfaaz",
       shortTitle: "Alfaaz",
       category: "Private multilingual writing system",
-      lead: "A private writing environment for poetry, fragments and longer-form work across English, Hindi and Punjabi.",
+      lead: "A private writing environment I use every day, for poetry, fragments and longer-form work across English, Hindi and Punjabi.",
       summary: "Private writing environment for English, Hindi and Punjabi, privacy by schema.",
       tech: "React · Express · MySQL",
       // tests/e2e/*.spec.js with playwright.config.js, .github/workflows/ci.yml.
       extraTech: ["Playwright", "GitHub Actions"],
-      status: "In development",
-      statusClass: "badge-development",
+      status: "Personal use",
+      statusClass: "badge-personal-use",
       caseStudy: "alfaaz.html",
       shareCard: "assets/social/alfaaz.png", // scripts/social-cards.mjs
       repository: "",
       demo: "",
       meta: {
         role: "End-to-end developer",
-        context: "Personal product",
+        context: "Private writing app",
         focus: "Multilingual writing · concurrency · privacy",
         evidence: "1,127 automated tests · Playwright E2E"
       },
@@ -885,11 +886,11 @@ export const siteConfig = {
       tech: "Java 17 · JavaFX · Maven · concurrency",
       // .github/workflows/build.yml (Maven build).
       extraTech: ["GitHub Actions"],
-      status: "Academic",
+      status: "Academic project",
       statusClass: "badge-academic",
       caseStudy: "",
       repository: "https://github.com/gurmilans-dev/sir-simulation",
-      meta: { role: "Developer", context: "Academic" },
+      meta: { role: "Developer", context: "Desktop simulation" },
       system: {
         head: "An epidemic, one agent at a time.",
         intro: "A desktop simulation of susceptible, infected, recovered and deceased populations, modelled as individual moving agents and split into model, engine and controller.",

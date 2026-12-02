@@ -15,6 +15,12 @@ function attrValue(attrs, name) {
   return match ? match[1] : "";
 }
 
+// Every status the site uses, with the class that colours it.
+const STATUS_CLASSES = {
+  "Production": "badge-production", "Published": "badge-published", "Commercial": "badge-commercial", "Personal use": "badge-personal-use",
+  "Academic project": "badge-academic", "Learning project": "badge-learning", "In development": "badge-development",
+  "Experimental": "badge-experimental", "Personal project": "badge-personal", "Community project": "badge-community"
+};
 const htmlByFile = new Map();
 for (const file of pages) htmlByFile.set(file, await fs.readFile(path.join(root, file), "utf8"));
 
@@ -180,6 +186,8 @@ for (const project of [...featuredProjects, ...alsoProjects]) {
   // Evidence always; a limit only where one is worth stating (an empty one shows no block).
   if (!project.system?.evidence) fail(`${project.key}: a case file must state its evidence`);
   if (typeof project.system?.boundary !== "string") fail(`${project.key}: a case file's limits must be text, empty when there is none`);
+  // A status label and its colour class always travel together (scripts/components.mjs TONES).
+  if (STATUS_CLASSES[project.status] !== project.statusClass) fail(`${project.key}: status "${project.status}" must use ${STATUS_CLASSES[project.status] || "a known status label"}, not ${project.statusClass}`);
 }
 for (const project of featuredProjects) {
   if (!home.includes(`<a class="wb-item" href="#work-${project.key}" id="tab-${project.key}" data-wb-tab="${project.key}"`)) fail(`homepage: index link missing for ${project.key}`);
@@ -262,13 +270,13 @@ if ((opssemble.match(/class="technical-artifact\b/g) || []).length !== 1) fail("
 for (const required of [
   "Server-side role boundary", "owner, coordinator, operator, viewer", "SHA-256", "HttpOnly",
   "no high or critical exception open", "university final project", "AI assistance", "revocable",
-  "Server-Sent Events", "Not launched", "Not deployed publicly", "feature flag"
+  "Server-Sent Events", "Academic project", "Not deployed publicly", "feature flag"
 ]) {
   if (!opssemble.includes(required)) fail(`opssemble.html: missing implemented-behaviour evidence: ${required}`);
 }
 // A university final project that has not been launched, and is no longer being prepared for a pilot.
 if (/pilot/i.test(opssemble) || /pilot/i.test(siteConfig.projects.opssemble.status)) fail("opssemble: the pilot status is outdated");
-// Not launched: no production or scale theatre.
+// An academic project, not deployed publicly: no production or scale theatre.
 if (/production-ready|enterprise-grade|battle-tested|% ?uptime|99\.\d|\d+[,\d]* (active )?users|customers/i.test(opssemble)) fail("opssemble.html: unsupported production, scale or usage claim");
 
 // FlowBank One: a simulated bank. It must say so, and its load figures must carry their conditions.
@@ -297,6 +305,8 @@ if (htmlByFile.get("gurmat-saanj.html").includes("data-session-model")) fail("gu
 if ((htmlByFile.get("gurmat-saanj.html").match(/class="technical-artifact\b/g) || []).length !== 0) fail("gurmat-saanj.html: redundant technical artefact remains beside the immersive sequence");
 if (/hold current state|no-change fallback/i.test(htmlByFile.get("gurmat-saanj.html"))) fail("gurmat-saanj.html: unverified low-confidence fallback is public");
 const gurmat = htmlByFile.get("gurmat-saanj.html");
+// Built for and used at a local Gurdwara, and no longer deployed: no present-tense deployment claim.
+if (/is deployed|deployed there|in active use|is in use/i.test(gurmat)) fail("gurmat-saanj.html: claims a current deployment");
 for (const required of ["QR code or session code", "Multiple viewers · one editor", "Shared line, local display", "remains a viewer", "Keep known text and final selection under application control"]) {
   if (!gurmat.includes(required)) fail(`gurmat-saanj.html: missing confirmed multi-device evidence: ${required}`);
 }

@@ -58,14 +58,16 @@ if (featuredProjects.length > SOCKETS.length) {
   throw new Error(`The stack has ${SOCKETS.length} sockets but ${featuredProjects.length} featured projects are configured.`);
 }
 
-/* A status says how far a project has come (its maturity), as a tone: in use or released
-   (ok), still moving (warn), experimental (accent), and settled but not run anywhere or not
-   a product (muted). The words carry the meaning; the dot only groups them. Whether the
-   source can be read is a separate fact, sourceShort() below. */
+/* A status says what a project is now, as a tone: in production, published, commercial or in
+   personal use (ok), academic or learning work (info), in active development (warn),
+   experimental (accent), and a personal or community project not run anywhere now (muted). The words carry the
+   meaning; the dot only groups them, and its colours are not the Universe's domain colours.
+   Whether the source can be read is a separate fact, sourceShort() below. */
 const TONES = {
-  "badge-production": "ok", "badge-deployed": "ok", "badge-published": "ok",
+  "badge-production": "ok", "badge-deployed": "ok", "badge-published": "ok", "badge-commercial": "ok", "badge-personal-use": "ok",
+  "badge-academic": "info", "badge-learning": "info",
   "badge-development": "warn", "badge-experimental": "accent",
-  "badge-local": "muted", "badge-commercial": "muted", "badge-academic": "muted", "badge-private": "muted"
+  "badge-personal": "muted", "badge-community": "muted", "badge-local": "muted", "badge-private": "muted"
 };
 const tone = (project) => TONES[project.statusClass] || "muted";
 

@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0c0d0f" />
     <title>Gurmat Saanj case study - {{profile.name}}</title>
-    <meta name="description" content="A deployed community application: Punjabi speech recognition, BaniDB matching, personal phone viewing and approval-controlled projector operation." />
+    <meta name="description" content="A real-time shared Gurbani reading system originally built for use at a local Gurdwara: Punjabi speech recognition, BaniDB matching, personal phone viewing and approval-controlled projector operation." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="{{profile.domain}}/gurmat-saanj" />
-    <meta property="og:type" content="article" /><meta property="og:url" content="{{profile.domain}}/gurmat-saanj" /><meta property="og:title" content="Gurmat Saanj case study - {{profile.name}}" /><meta property="og:description" content="A deployed full-stack community application combining Punjabi speech matching, personal mobile viewing, and approval-controlled projector operation." /><meta property="og:image" content="{{profile.domain}}/{{projects.gurmat.shareCard}}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Gurmat Saanj projector output: a Gurbani line with transliteration and translation" />
-    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Gurmat Saanj case study - {{profile.name}}" /><meta name="twitter:description" content="A deployed full-stack community application combining Punjabi speech matching, personal mobile viewing, and approval-controlled projector operation." /><meta name="twitter:image" content="{{profile.domain}}/{{projects.gurmat.shareCard}}" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gurmat Saanj","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"A deployed multi-device full-stack community application combining Punjabi speech matching, personal mobile viewing and approval-controlled projector operation."}</script>
+    <meta property="og:type" content="article" /><meta property="og:url" content="{{profile.domain}}/gurmat-saanj" /><meta property="og:title" content="Gurmat Saanj case study - {{profile.name}}" /><meta property="og:description" content="A real-time shared Gurbani reading system originally built for a local Gurdwara, combining Punjabi speech matching, personal mobile viewing and approval-controlled projector operation." /><meta property="og:image" content="{{profile.domain}}/{{projects.gurmat.shareCard}}" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Gurmat Saanj projector output: a Gurbani line with transliteration and translation" />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Gurmat Saanj case study - {{profile.name}}" /><meta name="twitter:description" content="A real-time shared Gurbani reading system originally built for a local Gurdwara, combining Punjabi speech matching, personal mobile viewing and approval-controlled projector operation." /><meta name="twitter:image" content="{{profile.domain}}/{{projects.gurmat.shareCard}}" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gurmat Saanj","applicationCategory":"MultimediaApplication","operatingSystem":"Web","description":"A multi-device, real-time shared Gurbani reading system originally built for a local Gurdwara, combining Punjabi speech matching, personal mobile viewing and approval-controlled projector operation."}</script>
     <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -28,10 +28,10 @@
       <section id="top" class="case-hero" aria-labelledby="case-title">
         <div class="frame case-hero-inner">
           <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#work" data-wb-select="gurmat">Work</a><span aria-hidden="true">/</span><span aria-current="page">Gurmat Saanj</span></nav>
-          <p class="case-eyebrow">{{> case-index gurmat}}<span>Deployed community web application</span></p>
+          <p class="case-eyebrow">{{> case-index gurmat}}<span>Real-time shared reading system</span></p>
           <h1 id="case-title">Following live Gurbani recitation, line by line.</h1>
-          <p class="case-lead">Gurmat Saanj was built for a local Gurdwara, a Sikh place of worship, and is deployed there. It follows the live recitation of Gurbani, the hymns of the Sikh scripture, and keeps the projector and the Sangat, the congregation, on the same line: one editor controls the display, and anyone can follow on their own phone.</p>
-          <dl class="case-facts"><div><dt>Context</dt><dd>Community application</dd></div><div><dt>Role</dt><dd>End-to-end developer</dd></div><div><dt>Access</dt><dd>QR code or session code</dd></div><div><dt>Devices</dt><dd>Multiple viewers · one editor</dd></div><div><dt>Text from</dt><dd>BaniDB</dd></div><div><dt>Status</dt><dd>{{> case-status gurmat}}</dd></div></dl>
+          <p class="case-lead">Gurmat Saanj was built for use at a local Gurdwara, a Sikh place of worship, and was used there. It follows the live recitation of Gurbani, the hymns of the Sikh scripture, and keeps the projector and the Sangat, the congregation, on the same line: one editor controls the display, and anyone can follow on their own phone.</p>
+          <dl class="case-facts"><div><dt>Context</dt><dd>Built for a local Gurdwara</dd></div><div><dt>Role</dt><dd>End-to-end developer</dd></div><div><dt>Access</dt><dd>QR code or session code</dd></div><div><dt>Devices</dt><dd>Multiple viewers · one editor</dd></div><div><dt>Text from</dt><dd>BaniDB</dd></div><div><dt>Status</dt><dd>{{> case-status gurmat}}</dd></div></dl>
           {{#if projects.gurmat.demo}}<div class="text-links"><a class="text-action" href="{{projects.gurmat.demo}}" target="_blank" rel="noopener noreferrer">Watch demo ↗</a></div>{{/if}}
         </div>
       </section>
@@ -53,7 +53,7 @@
             </div>
             <figcaption>The projector shows the current Gurbani line with its transliteration and English translation. The image is cropped to leave out the session’s QR code.</figcaption>
           </figure>
-          <dl class="proof-facts"><div><dt>Setting</dt><dd>A local Gurdwara: one shared projector, and phones that join by QR or session code to read along. <a href="#pairing">Pairing and control</a></dd></div><div><dt>Tests</dt><dd>447 automated tests: 125 backend and 322 frontend. Recognition accuracy is not measured yet. <a href="#constraints">What is and is not measured</a></dd></div></dl>
+          <dl class="proof-facts"><div><dt>Built for</dt><dd>A local Gurdwara: one shared projector, and phones that join by QR or session code to read along. <a href="#pairing">Pairing and control</a></dd></div><div><dt>Tests</dt><dd>447 automated tests: 125 backend and 322 frontend. Recognition accuracy is not measured yet. <a href="#constraints">What is and is not measured</a></dd></div></dl>
         </div>
       </section>
 

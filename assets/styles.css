@@ -39,6 +39,7 @@
   --ok: #62c286;
   --warn: #e3bc57;
   --muted: #8d8d86;
+  --info: #7c9dff; /* status: academic and learning projects */
   --danger: #ff8f7d;
   /* Surfaces */
   --text-dim: #8d8c86; /* hints over the stage: 5.6:1 on --bg, 5.1:1 on the stage glow */
@@ -123,6 +124,7 @@
   --ok: #1d7443;
   --warn: #8f6200;
   --muted: #8a8a84;
+  --info: #2c55c4;
   --danger: #b3261e;
   --text-dim: #6a6b71;
   --header-bg: rgb(244 244 241 / .9);
@@ -179,6 +181,7 @@
     --ok: #1d7443;
     --warn: #8f6200;
     --muted: #8a8a84;
+    --info: #2c55c4;
     --danger: #b3261e;
     --text-dim: #6a6b71;
     --header-bg: rgb(244 244 241 / .9);
@@ -276,11 +279,14 @@ code { font-family: var(--mono); font-size: .86em; padding: .08em .36em; backgro
 .arrow { margin-left: .2em; }
 
 .status { display: inline-flex; align-items: center; gap: 7px; font: 500 11px/1.2 var(--mono); letter-spacing: .02em; color: var(--text-3); white-space: nowrap; }
-.dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
-.tone-ok .dot { background: var(--ok); }
-.tone-warn .dot { background: var(--warn); }
-.tone-muted .dot { background: var(--muted); }
-.tone-accent .dot { background: var(--accent-fill); }
+/* A status is a ring, not a filled dot, so it never reads as one of the Universe's domain dots,
+   which share some of its hues. */
+.dot { flex: none; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--tone, var(--muted)); }
+.tone-ok .dot { --tone: var(--ok); }
+.tone-warn .dot { --tone: var(--warn); }
+.tone-muted .dot { --tone: var(--muted); }
+.tone-accent .dot { --tone: var(--accent-fill); }
+.tone-info .dot { --tone: var(--info); }
 
 /* ---------- Header ---------- */
 /* The blur lives on a pseudo-element: backdrop-filter on the header itself would make
@@ -711,15 +717,16 @@ code { font-family: var(--mono); font-size: .86em; padding: .08em .36em; backgro
 
 /* ---------- Workbench: interactive layout ----------
    Three compositions, by the room there is:
-   - under 900px, one column in reading order: the systems as tiles, then the selected
-     system (what it is, its screenshot, its case study), then its layers and the stack;
+   - under 900px, one column: the heading and its Architecture/Universe switch, then the stack
+     right below the switch that changes it (where Universe's map also appears), then the
+     systems as tiles, then the selected system (what it is, its screenshot, its case study);
    - 900-1279px, the heading beside the tiles, then the selected system beside the stack, so
      choosing a tile changes what is right below it;
    - 1280px and up, the index, the stack and the selected system side by side.
    The stack never stands between a choice and what was chosen. */
-:is(.wb-pending, .workbench-ready) .workbench { width: 100%; max-width: 2000px; gap: 0; padding-block: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "index" "files" "stage"; }
+:is(.wb-pending, .workbench-ready) .workbench { width: 100%; max-width: 2000px; gap: 0; padding-block: 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "stage" "index" "files"; }
 :is(.wb-pending, .workbench-ready) .wb-intro { grid-area: intro; padding: clamp(40px, 7vw, 64px) var(--pad) 20px; }
-:is(.wb-pending, .workbench-ready) .wb-index { grid-area: index; padding: 0 var(--pad) 8px; }
+:is(.wb-pending, .workbench-ready) .wb-index { grid-area: index; padding: 24px var(--pad) 8px; }
 :is(.wb-pending, .workbench-ready) .wb-stage { grid-area: stage; display: block; position: relative; height: clamp(340px, min(112vw, 100svh - var(--header-h) - 12px), 560px); border-block: 1px solid var(--line); background: radial-gradient(60% 55% at 50% 60%, var(--glow-2) 0%, var(--bg) 72%); overflow: hidden; }
 :is(.wb-pending, .workbench-ready) .wb-files { grid-area: files; display: block; padding: 24px var(--pad) 40px; }
 :is(.wb-pending, .workbench-ready) .system-file { padding: 0; border: 0; background: none; }
@@ -1335,12 +1342,13 @@ code { font-family: var(--mono); font-size: .86em; padding: .08em .36em; backgro
 .case-facts dd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14.5px; line-height: 1.35; }
 .case-facts .text-action, .case-hero .text-action { font: 500 12px var(--mono); color: var(--accent); text-decoration: none; }
 .badge { display: inline-flex; align-items: center; gap: 7px; font: 500 11.5px var(--mono); color: var(--text-2); }
-.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--tone, var(--muted)); }
 /* Same grouping as the status tones: shipped or public, still moving, experimental; commercial,
    academic and private keep the neutral dot. */
-.badge-deployed::before, .badge-production::before, .badge-published::before { background: var(--ok); }
-.badge-development::before { background: var(--warn); }
-.badge-experimental::before { background: var(--accent-fill); }
+.badge-deployed::before, .badge-production::before, .badge-published::before, .badge-commercial::before, .badge-personal-use::before { --tone: var(--ok); }
+.badge-academic::before, .badge-learning::before { --tone: var(--info); }
+.badge-development::before { --tone: var(--warn); }
+.badge-experimental::before { --tone: var(--accent-fill); }
 @keyframes case-rise { from { opacity: 0; translate: 0 14px; } }
 .case-hero-inner > * { animation: case-rise .7s var(--ease) both; }
 .case-hero-inner > :nth-child(3) { animation-delay: .05s; }
