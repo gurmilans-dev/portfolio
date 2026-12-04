@@ -2164,7 +2164,7 @@ test("universe: a project is selected on its node, its label, the list or a rela
     }
     // A project without a configured public repository never shows a GitHub link.
     const privateKeys = ALL_KEYS.filter((key) => !config.projects[key].repository);
-    assert.ok(privateKeys.includes("flowbank") && privateKeys.includes("orbit"), "FlowBank One and Orbit are private");
+    assert.ok(privateKeys.includes("flowbank") && !privateKeys.includes("orbit"), "FlowBank One is private, Orbit is public");
     for (const key of privateKeys) {
       await page.evaluate(`document.querySelector('.uv-item[data-uv-key="${key}"]').click()`);
       assert.equal(await page.evaluate(`document.querySelectorAll('[data-uv-actions] a[href*="github.com"]').length`), 0, `${key}: no GitHub link`);

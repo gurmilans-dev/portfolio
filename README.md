@@ -34,7 +34,7 @@ The root HTML files are source templates. Essential values and repeated markup a
 
 ## Publishing a private repository
 
-FlowBank One, ProcBeacon, Orbit, Opssemble and Alfaaz have private repositories, so their `repository` field in `site.config.mjs` is empty and no GitHub action is rendered for them. When one becomes public:
+FlowBank One, Opssemble and Alfaaz have private repositories, so their `repository` field in `site.config.mjs` is empty and no GitHub action is rendered for them. When one becomes public:
 
 1. Paste its `https://github.com/...` URL into that project's `repository` field.
 2. Run `npm run build` and `npm test`.

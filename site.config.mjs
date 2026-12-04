@@ -711,8 +711,7 @@ export const siteConfig = {
       status: "Personal use",
       statusClass: "badge-personal-use",
       caseStudy: "",
-      // Private for now. Paste the public GitHub URL here when the repository is published.
-      repository: "",
+      repository: "https://github.com/gurmilans-dev/Orbit",
       demo: "",
       meta: { role: "Sole developer", context: "Installable web app" },
       system: {
@@ -731,7 +730,7 @@ export const siteConfig = {
             "A separate worker schedules opt-in reminders for verified accounts"
           ]
         },
-        evidence: "Unit, end-to-end and installed-app suites with Vitest and Playwright. Part of the end-to-end suite also runs automated axe checks against WCAG A and AA rules, which catch many problems but are not a manual accessibility audit.",
+        evidence: "Public repository under MIT. Unit, end-to-end and installed-app suites with Vitest and Playwright. Part of the end-to-end suite also runs automated axe checks against WCAG A and AA rules, which catch many problems but are not a manual accessibility audit.",
         boundary: ""
       },
       primaryImage: "assets/orbit/orbit-today.png",
