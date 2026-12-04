@@ -85,15 +85,18 @@
   /* ---------- Actions ---------- */
   const email = () => document.querySelector('.nav-meta a[href^="mailto:"]')?.getAttribute("href").replace(/^mailto:/, "") || index?.profile.email || "";
   const resume = () => document.querySelector(".nav-cv")?.getAttribute("href") || index?.profile.resume || "";
+  const resumeItalian = () => document.querySelector(".reach-cv-it")?.getAttribute("href") || index?.profile.resumeItalian || "";
+  const download = (href) => { const link = Object.assign(document.createElement("a"), { href, download: "" }); document.body.append(link); link.click(); link.remove(); close({ restore: true }); };
 
   function commands() {
     const next = root.dataset.theme === "light" ? "dark" : "light";
     const list = [
       { type: "command", id: "theme", title: `Switch to the ${next} theme`, keywords: "theme colour color dark light mode appearance", sub: "The same choice as the switch in the header, remembered on this device", run: () => { close({ restore: true }); document.querySelector(`[data-theme-choice="${next}"]`)?.click(); } },
-      { type: "command", id: "cv", title: "Download the CV", keywords: "cv resume résumé pdf download curriculum", sub: "PDF", run: () => { const link = Object.assign(document.createElement("a"), { href: resume(), download: "" }); document.body.append(link); link.click(); link.remove(); close({ restore: true }); } },
+      { type: "command", id: "cv", title: "Download the CV", keywords: "cv resume résumé pdf download curriculum", sub: "PDF", run: () => download(resume()) },
+      { type: "command", id: "cv-it", title: "Download the CV in Italian", keywords: "cv resume résumé pdf download curriculum italian italiano", sub: "PDF", run: () => download(resumeItalian()) },
       { type: "command", id: "email", title: "Copy the email address", keywords: "email mail copy contact address", sub: email(), run: copyEmail }
     ];
-    return list.filter((command) => command.id !== "cv" || resume()).filter((command) => command.id !== "email" || email()).map(prepare);
+    return list.filter((command) => command.id !== "cv" || resume()).filter((command) => command.id !== "cv-it" || resumeItalian()).filter((command) => command.id !== "email" || email()).map(prepare);
   }
 
   function copyEmail() {

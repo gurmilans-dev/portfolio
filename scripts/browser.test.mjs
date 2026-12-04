@@ -1398,8 +1398,9 @@ test("command palette: opening results, across pages and on the same page, with 
 
 test("command palette: actions switch the theme, copy the email address and download the CV", async () => {
   await withPage({ width: 1440, height: 900 }, async (page) => {
-    let cvRequests = 0;
-    await page.intercept(/Gurmilan_Singh_2026_CV\.pdf$/, () => { cvRequests += 1; return { status: 200, body: "%PDF-1.4", headers: { "Content-Type": "application/pdf" } }; });
+    let cvRequests = 0, italianRequests = 0;
+    await page.intercept(/Gurmilan_Singh_CV_EN\.pdf$/, () => { cvRequests += 1; return { status: 200, body: "%PDF-1.4", headers: { "Content-Type": "application/pdf" } }; });
+    await page.intercept(/Gurmilan_Singh_CV_IT\.pdf$/, () => { italianRequests += 1; return { status: 200, body: "%PDF-1.4", headers: { "Content-Type": "application/pdf" } }; });
     await page.goto(`${base}/flowbank-one`);
     await page.call("Browser.grantPermissions", { origin: base, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] }).catch(() => {});
     const before = await page.evaluate("document.documentElement.dataset.theme");
@@ -1425,6 +1426,13 @@ test("command palette: actions switch the theme, copy the email address and down
     await page.key("Enter");
     for (let i = 0; i < 60 && !cvRequests; i++) await new Promise((resolve) => setTimeout(resolve, 60));
     assert.ok(cvRequests > 0, "the CV is downloaded");
+    assert.equal(italianRequests, 0, "\"download CV\" is the English CV");
+    await chord(page, "k", CTRL);
+    await page.waitFor(paletteOpen);
+    assert.equal((await query(page, "cv italiano"))[0].title, "Download the CV in Italian");
+    await page.key("Enter");
+    for (let i = 0; i < 60 && !italianRequests; i++) await new Promise((resolve) => setTimeout(resolve, 60));
+    assert.ok(italianRequests > 0, "the Italian CV is downloaded");
     assert.deepEqual(page.errors(), []);
   });
 });

@@ -1150,13 +1150,15 @@ code { font-family: var(--mono); font-size: .86em; padding: .08em .36em; backgro
 .contact-copy { display: grid; gap: 20px; align-content: start; }
 .contact-copy h2 { font-size: clamp(2.3rem, 4.6vw, 4.6rem); line-height: .98; letter-spacing: -.04em; max-width: 13ch; }
 
-/* Direct contact: one compact row of icon links, the CV as the only text link, and the
+/* Direct contact: one compact row of icon links, the CV in English and in Italian, and the
    location underneath. Each icon carries its name (for email, the address) in a tip that
    doubles as its accessible name; on hover or keyboard focus the tip takes the place of the
    "Direct contact" label, so the label line becomes a readout of what the icon does. */
 .reach { position: relative; display: grid; gap: 14px; margin-top: 12px; }
 .reach-title { transition: opacity .15s, translate .2s var(--ease); }
 .reach-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+/* The English and Italian CVs wrap together, never one without the other. */
+.reach-cvs { display: flex; flex-wrap: wrap; align-items: center; gap: inherit; }
 /* Each icon is a small black tile with a white glyph, centred in a touch area 36px wide and
    44px tall, so tiles sit 12px apart; the list's negative margin lines the first tile up
    with the text above. */
@@ -1201,10 +1203,15 @@ code { font-family: var(--mono); font-size: .86em; padding: .08em .36em; backgro
 .reach-cv:hover { border-color: var(--ink-hi); background: var(--ink-hi); color: var(--signal); }
 .reach-cv:hover .icon { translate: 0 2px; }
 .reach-cv:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* The Italian CV is the second choice: the same shape, drawn in outline. */
+.reach-cv-it { border-color: var(--line-3); background: none; color: var(--ink); }
+.reach-cv-it .reach-cv-type { border-left-color: var(--line-2); }
+.reach-cv-it:hover { border-color: var(--ink); background: var(--accent-soft); color: var(--ink); }
 .reach-place { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 500 12.5px/1.5 var(--mono); color: var(--text-3); }
 .reach-place .icon { width: 14px; height: 14px; flex: none; color: var(--text-4); }
 .reach-time { color: var(--text-4); }
-/* Phones: the row stays on one line; "Download" stays in the accessible name. */
+/* Phones: "Download" stays in the accessible name; where the row is too narrow for both CVs,
+   they move under the icons together. */
 @media (max-width: 479px) {
   .reach-row { column-gap: 12px; }
   .reach-cv { gap: 8px; padding: 0 12px 0 11px; }
@@ -2126,6 +2133,6 @@ code { font-family: var(--mono); font-size: .86em; padding: .08em .36em; backgro
   .reach-tip .sr-only { position: static; width: auto; height: auto; margin: 0; clip: auto; }
   .contact, .site-footer.is-end { background: none; }
   .contact-copy, .is-end .footer-base { --text: #111; --text-2: #222; --text-3: #333; --text-4: #555; --line: #ccc; --line-2: #ccc; --accent: #b14d06; }
-  .reach-cv { border-color: #ccc; background: none; color: #111; }
+  .reach-cv, .reach-cv-it { border-color: #ccc; background: none; color: #111; }
   .reach-address { padding: 0; background: none; color: #111; }
 }

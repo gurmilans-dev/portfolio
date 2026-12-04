@@ -7,13 +7,14 @@ export const siteConfig = {
     positioning: "I build production business software, full-stack applications, transactional backends and developer tools, from the interface down to the data and its tests.",
     experience: "3+ years of commercial software development",
     employmentPeriod: "September 2023 – Present",
-    graduation: "Expected December 2026",
+    graduation: "Expected February 2027",
     location: "Modena, Italy",
     employerLocation: "Modena province, Italy",
-    resume: "Gurmilan_Singh_2026_CV.pdf",
+    resume: "Gurmilan_Singh_CV_EN.pdf",
+    resumeItalian: "Gurmilan_Singh_CV_IT.pdf",
     email: "gurmilans01@gmail.com",
     github: "https://github.com/gurmilans-dev",
-    linkedin: "https://www.linkedin.com/in/gurmilan-singh-017b28284",
+    linkedin: "https://www.linkedin.com/in/gurmilan-singh-dev",
     domain: "https://gurmilansingh.com"
   },
   // Page registration drives HTML_FILES and sitemap.xml in build.mjs. Adding a page

@@ -41,6 +41,7 @@ const FONT_FILES = [
 const SCRIPT_FILES = ["assets/script.js", "assets/workbench.js", "assets/sims.js", "assets/inspect.js", "assets/palette.js"];
 const COPY_FILES = [
   siteConfig.profile.resume,
+  siteConfig.profile.resumeItalian,
   "_redirects",
   "assets/favicon.svg",
   "assets/social-preview.png",
@@ -69,6 +70,7 @@ const tokenMap = {
   "profile.location": siteConfig.profile.location,
   "profile.employerLocation": siteConfig.profile.employerLocation,
   "profile.resume": siteConfig.profile.resume,
+  "profile.resumeItalian": siteConfig.profile.resumeItalian,
   "profile.email": siteConfig.profile.email,
   "profile.github": siteConfig.profile.github,
   "profile.linkedin": siteConfig.profile.linkedin,

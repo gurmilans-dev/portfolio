@@ -11,7 +11,7 @@ Thumbs.db
 logs/
 
 # CV source — only the built PDF is published
-Gurmilan_Singh_2026_CV.docx
+Gurmilan_Singh_*.docx
 
 # Internal working notes — not part of the published site
 CHANGELOG.md

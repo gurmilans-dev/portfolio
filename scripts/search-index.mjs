@@ -97,7 +97,7 @@ export function buildSearchIndex({ siteConfig, projects, pages, routeOf }) {
   }
   items.push(...homePlaces(home, projects.filter((project) => typeof project.order === "number"), projects.filter((project) => typeof project.also === "number")));
   return {
-    profile: { name: siteConfig.profile.name, email: siteConfig.profile.email, resume: `/${siteConfig.profile.resume.replace(/^\//, "")}` },
+    profile: { name: siteConfig.profile.name, email: siteConfig.profile.email, resume: `/${siteConfig.profile.resume.replace(/^\//, "")}`, resumeItalian: `/${siteConfig.profile.resumeItalian.replace(/^\//, "")}` },
     items
   };
 }

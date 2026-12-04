@@ -383,9 +383,10 @@ for (const [file, width, height, label] of declaredImages) {
   if (bytes.readUInt32BE(16) !== width || bytes.readUInt32BE(20) !== height) fail(`${label}: ${file} is ${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}, config declares ${width}x${height}`);
 }
 
-// Update the approved checksum whenever the résumé is intentionally revised.
+// Update the approved checksum whenever a résumé is intentionally revised.
 for (const [file, expectedHash] of Object.entries({
-  "Gurmilan_Singh_2026_CV.pdf": "EE948379132FBCF73E59AE8EF86A2F2C62FDAD6DA9D3C26B871DF073D34626DE"
+  "Gurmilan_Singh_CV_EN.pdf": "0C7D86F29194BA199CD2D9F9C38C8D636DDEC13BD869DB439321250C783032EB",
+  "Gurmilan_Singh_CV_IT.pdf": "5331F8363C4E9ABBD46AC8A46EB4BC7F0711BBA78052152A7B2660089152C4FC"
 })) {
   const bytes = await fs.readFile(path.resolve(file)).catch(() => null);
   const actualHash = bytes ? createHash("sha256").update(bytes).digest("hex").toUpperCase() : "";
@@ -523,8 +524,10 @@ for (const line of redirects.split("\n").filter((entry) => entry.trim() && !entr
   if (/\.html$/.test(to)) fail(`_redirects: ${line.trim()} points at a .html URL, which adds a second redirect`);
 }
 
-const resume = await fs.stat(path.join(root, "Gurmilan_Singh_2026_CV.pdf")).catch(() => null);
-if (!resume || resume.size < 1000) fail("public PDF résumé missing or empty"); else pass(`public PDF résumé present (${resume.size} bytes)`);
-if (await fs.stat(path.join(root, "Gurmilan_Singh_2026_CV.docx")).catch(() => null)) fail("source DOCX is exposed in production output");
+for (const name of ["Gurmilan_Singh_CV_EN", "Gurmilan_Singh_CV_IT"]) {
+  const resume = await fs.stat(path.join(root, `${name}.pdf`)).catch(() => null);
+  if (!resume || resume.size < 1000) fail(`${name}.pdf: public PDF résumé missing or empty`); else pass(`${name}.pdf: public PDF résumé present (${resume.size} bytes)`);
+  if (await fs.stat(path.join(root, `${name}.docx`)).catch(() => null)) fail(`${name}.docx: source DOCX is exposed in production output`);
+}
 if (failures) { console.error(`\n${failures} validation failure(s).`); process.exit(1); }
 pass("templates resolved, placeholders hidden, links resolve, metadata present");
