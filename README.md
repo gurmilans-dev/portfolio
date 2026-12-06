@@ -17,7 +17,7 @@ Every case study opens with its evidence: right under the title, a real screensh
 5. Run the browser tests: `npm run test:browser` (needs Chrome, Chromium or Edge; set `CHROME_PATH` if it is not in its usual place)
 6. Serve the production folder: `npm run serve`, then open `http://localhost:4173`
 
-`scripts/serve.mjs` serves `dist/` the way the host does: pages at clean URLs (`/flowbank-one`), `/page.html` answered with a 307 to the clean URL, `_redirects` applied, and `404.html` with a 404 status for anything else. Opening the built files directly from disk is not supported, because links are root-relative.
+`scripts/serve.mjs` serves `dist/` the way the host does: pages at clean URLs (`/transactional-banking-simulator`), `/page.html` answered with a 307 to the clean URL, `_redirects` applied, and `404.html` with a 404 status for anything else. Opening the built files directly from disk is not supported, because links are root-relative.
 
 The root HTML files are source templates. Essential values and repeated markup are resolved into complete static HTML during the build; content and navigation never depend on JavaScript.
 
@@ -34,7 +34,7 @@ The root HTML files are source templates. Essential values and repeated markup a
 
 ## Publishing a private repository
 
-FlowBank One, Opssemble and Alfaaz have private repositories, so their `repository` field in `site.config.mjs` is empty and no GitHub action is rendered for them. When one becomes public:
+Opssemble and Alfaaz have private repositories, so their `repository` field in `site.config.mjs` is empty and no GitHub action is rendered for them. When one becomes public:
 
 1. Paste its `https://github.com/...` URL into that project's `repository` field.
 2. Run `npm run build` and `npm test`.
@@ -46,7 +46,7 @@ The GitHub action then appears in its homepage file and quick look, in its case 
 - `assets/script.js` (every page): colour theme switch, navigation sheet, section awareness, reveal-on-scroll, case-study sequences, screenshot hotspots and lightbox, contact form, copy-to-clipboard, the Modena clock. The small-screen menu is drawn as a sheet from the first paint (`.nav-pending`, set in `<head>`), but it only becomes the working menu once this script has wired it (`.nav-ready`); if the script is blocked or fails, the pending state is dropped at DOMContentLoaded and the plain links come back.
 - `assets/workbench.js` (homepage): hero tilt, the systems tablist, the stack (orbit, explode, layer highlighting), the quick-look drawer, the hero-to-explorer transformation, and the switch between the explorer's Architecture and Universe views.
 - `assets/universe.js` (never loaded up front, about 21 KB gzipped with its data and styles): Project Universe. `workbench.js` loads it the first time Universe is chosen (a moment earlier when that button is hovered, focused or touched).
-- `assets/sims.js` (FlowBank One and ProcBeacon case studies only, about 5 KB): steps the simulations. It never talks to the network, a database or a process.
+- `assets/sims.js` (Transactional Banking Simulator and ProcBeacon case studies only, about 5 KB): steps the simulations. It never talks to the network, a database or a process.
 - `assets/inspect.js` (MaintOps, Opssemble and Gurmat Saanj case studies only): Inspect mode for one screenshot on each.
 - `assets/palette.js` (never loaded up front): the command palette. `script.js` loads it on Ctrl+K / Cmd+K or the Search button (a moment earlier when that button is hovered or focused), and it fetches `assets/search-index.json` the first time it opens.
 
@@ -54,9 +54,9 @@ The inline head script follows the stylesheet link directly, on every page. Bein
 
 ## Break it yourself: the two simulations
 
-The FlowBank One case study (Ledger & concurrency) and the ProcBeacon case study (Process safety) each carry a small instrument labelled as a simulation, beside the decision record it puts to the test:
+The Transactional Banking Simulator case study (Ledger & concurrency) and the ProcBeacon case study (Process safety) each carry a small instrument labelled as a simulation, beside the decision record it puts to the test:
 
-- **FlowBank One, lock order:** two crossed transfers, in FlowBank's order, out of order (the deadlock the rule prevents, PostgreSQL's `40P01` and FlowBank's single retry), and a lock held past `lock_timeout` (`55P03`, `503 ACCOUNT_BUSY`). Taken from `AccountLockOrder`, `PostingService`, ADR-0005, `LedgerConcurrencyIT` and the performance report.
+- **Transactional Banking Simulator, lock order:** two crossed transfers, in the simulator's order, out of order (the deadlock the rule prevents, PostgreSQL's `40P01` and the simulator's single retry), and a lock held past `lock_timeout` (`55P03`, `503 ACCOUNT_BUSY`). Taken from `AccountLockOrder`, `PostingService`, ADR-0005, `LedgerConcurrencyIT` and the performance report.
 - **ProcBeacon, PID reuse:** a PID that passes to another program between the refresh and the click (blocked as `IdentityChanged` on the handle), the same process ended and verified on its handle (the session then refuses a second run), and a critical process with an ordinary name. Taken from `WindowsProcessControlService`, `ProcessControlPolicy`, the confirmation window and `ProcessControlTests`. The processes, PIDs, times and paths are invented.
 
 `scripts/sims.mjs` holds the steps, and the build renders three things from them: a written transcript (what a reader without JavaScript gets, and what prints), the live instrument already drawn in its start state, and the steps as JSON for `assets/sims.js`. The live view is shown from the first paint under `.sim-pending` (dropped at DOMContentLoaded unless `sims.js` took over), so nothing moves when the script arrives, and nothing changes size while it steps: lines of different length are stacked in one cell. Step, Back, Reset, Play and the step rail are buttons; arrow keys, Home and End step while focus is on the controls; each step is announced through a polite live region.

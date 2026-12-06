@@ -1,4 +1,4 @@
-/* Break it yourself: the scripted simulations on the FlowBank One and ProcBeacon case studies.
+/* Break it yourself: the scripted simulations on the Transactional Banking Simulator and ProcBeacon case studies.
    The build already drew each instrument in its start state and wrote its steps as JSON
    (scripts/sims.mjs); this only moves it from step to step. Nothing here talks to a network,
    a database or a process. Without this script the page keeps the written transcript. */

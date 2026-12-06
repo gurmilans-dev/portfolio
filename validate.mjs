@@ -24,7 +24,7 @@ const STATUS_CLASSES = {
 const htmlByFile = new Map();
 for (const file of pages) htmlByFile.set(file, await fs.readFile(path.join(root, file), "utf8"));
 
-// The host serves pages at clean URLs (/flowbank-one, / for the homepage) and redirects
+// The host serves pages at clean URLs (/transactional-banking-simulator, / for the homepage) and redirects
 // /page.html there, so the built pages must only ever link, and declare canonicals, that way.
 const domain = siteConfig.profile.domain.replace(/\/$/, "");
 const routeOf = (file) => (file === "index.html" ? "/" : `/${file.replace(/\.html$/, "")}`);
@@ -279,12 +279,12 @@ if (/pilot/i.test(opssemble) || /pilot/i.test(siteConfig.projects.opssemble.stat
 // An academic project, not deployed publicly: no production or scale theatre.
 if (/production-ready|enterprise-grade|battle-tested|% ?uptime|99\.\d|\d+[,\d]* (active )?users|customers/i.test(opssemble)) fail("opssemble.html: unsupported production, scale or usage claim");
 
-// FlowBank One: a simulated bank. It must say so, and its load figures must carry their conditions.
-const flowbank = htmlByFile.get("flowbank-one.html");
+// Transactional Banking Simulator: a simulated bank. It must say so, and its load figures must carry their conditions.
+const bankingsim = htmlByFile.get("transactional-banking-simulator.html");
 for (const required of ["No real money", "simulated", "not production capacity", "one laptop", "./mvnw verify", "PostgreSQL container", "exactly 100", "1,045", "open issue"]) {
-  if (!flowbank.includes(required)) fail(`flowbank-one.html: missing verified evidence or its conditions: ${required}`);
+  if (!bankingsim.includes(required)) fail(`transactional-banking-simulator.html: missing verified evidence or its conditions: ${required}`);
 }
-if (/licensed bank|regulated bank|production-ready|in production use|real customers/i.test(flowbank)) fail("flowbank-one.html: implies a real or production banking service");
+if (/licensed bank|regulated bank|production-ready|in production use|real customers/i.test(bankingsim)) fail("transactional-banking-simulator.html: implies a real or production banking service");
 // ProcBeacon: packaged as a local, unsigned preview but not distributed; shown through fixture renders.
 const procbeacon = htmlByFile.get("procbeacon.html");
 for (const required of ["fixture", "438", "Release", "creation time", "not distributed", "unsigned", "IsProcessCritical", "TerminateProcess"]) {
@@ -385,8 +385,8 @@ for (const [file, width, height, label] of declaredImages) {
 
 // Update the approved checksum whenever a résumé is intentionally revised.
 for (const [file, expectedHash] of Object.entries({
-  "Gurmilan_Singh_CV_EN.pdf": "0C7D86F29194BA199CD2D9F9C38C8D636DDEC13BD869DB439321250C783032EB",
-  "Gurmilan_Singh_CV_IT.pdf": "5331F8363C4E9ABBD46AC8A46EB4BC7F0711BBA78052152A7B2660089152C4FC"
+  "Gurmilan_Singh_CV_EN.pdf": "7425CB6D7D876B083BADB66B31D111A3A8E618CB554187886D5D396426179E05",
+  "Gurmilan_Singh_CV_IT.pdf": "C991952711FE56C250447FDDF2D57FD34A0D60592FFB611E4E083B4887C09C0B"
 })) {
   const bytes = await fs.readFile(path.resolve(file)).catch(() => null);
   const actualHash = bytes ? createHash("sha256").update(bytes).digest("hex").toUpperCase() : "";
@@ -416,7 +416,7 @@ if (!/classList\.remove\("wb-pending"/.test(home) || !productionWorkbench.includ
 // JavaScript, drawn before their script runs (under .sim-pending, dropped at DOMContentLoaded
 // unless sims.js took over), and their script loads only on the two pages that have one.
 const productionSims = await fs.readFile(path.join(root, "assets/sims.js"), "utf8");
-const simPages = { "flowbank-one.html": "lock-order", "procbeacon.html": "pid-reuse" };
+const simPages = { "transactional-banking-simulator.html": "lock-order", "procbeacon.html": "pid-reuse" };
 if (!/classList\.remove\("sim-pending"/.test(home) || !productionSims.includes('classList.add("sims-ready")')) fail("sims: the pending live view must fall back to the transcript when sims.js does not run");
 if (productionSims.length > 6000) fail(`sims: assets/sims.js is ${productionSims.length} bytes; keep the engine small, the data lives in the page`);
 if (/\bfetch\(|XMLHttpRequest|WebSocket|sendBeacon/.test(productionSims)) fail("sims: the simulation engine must not talk to the network");

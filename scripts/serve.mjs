@@ -1,6 +1,6 @@
 /*
  * Serves dist/ the way production does (Cloudflare static assets, default HTML handling):
- * pages at their clean URL (/flowbank-one serves flowbank-one.html), /page.html answered
+ * pages at their clean URL (/transactional-banking-simulator serves transactional-banking-simulator.html), /page.html answered
  * with a 307 to /page (and /index.html to /), and 404.html with a 404 status for anything
  * else. Run it directly (`node scripts/serve.mjs`, PORT to change the port), or import
  * startServer() as the browser tests do.

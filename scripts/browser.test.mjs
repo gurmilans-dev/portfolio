@@ -53,7 +53,7 @@ async function withPage(options, run) {
   try { return await run(page); } finally { await page.close(); }
 }
 
-const PAGES = ["/", "/erp-case-study", "/flowbank-one", "/procbeacon", "/maintops", "/gurmat-saanj", "/opssemble", "/alfaaz"];
+const PAGES = ["/", "/erp-case-study", "/transactional-banking-simulator", "/procbeacon", "/maintops", "/gurmat-saanj", "/opssemble", "/alfaaz"];
 
 test("every page loads without script errors or horizontal overflow, in both themes", async () => {
   for (const scheme of ["dark", "light"]) {
@@ -131,7 +131,7 @@ test("quick look: after moving to another system, focus lands on that system's t
     await page.click("#work-erp [data-open-file]");
     await page.waitFor(`document.querySelector("[data-drawer]").open`);
     await page.key("ArrowRight");
-    await page.waitFor(`document.querySelector("[data-drawer-body] #work-flowbank") !== null`);
+    await page.waitFor(`document.querySelector("[data-drawer-body] #work-bankingsim") !== null`);
     // The control that opened the drawer now sits in a hidden panel.
     assert.ok(!(await page.evaluate(visible("#work-erp [data-open-file]"))));
     // Focus never reaches the page behind the open drawer.
@@ -141,9 +141,9 @@ test("quick look: after moving to another system, focus lands on that system's t
     }
     await page.key("Escape");
     await page.waitFor(`!document.querySelector("[data-drawer]").open`);
-    await page.waitFor(focused("#tab-flowbank"), { message: "focus should land on the FlowBank One tab" });
-    assert.ok(await page.evaluate(visible("#tab-flowbank")));
-    assert.equal(await page.evaluate(`document.getElementById("tab-flowbank").getAttribute("aria-selected")`), "true");
+    await page.waitFor(focused("#tab-bankingsim"), { message: "focus should land on the Transactional Banking Simulator tab" });
+    assert.ok(await page.evaluate(visible("#tab-bankingsim")));
+    assert.equal(await page.evaluate(`document.getElementById("tab-bankingsim").getAttribute("aria-selected")`), "true");
   });
 });
 
@@ -175,7 +175,7 @@ test("quick look opened by a link: closing it focuses the row of the system show
 
 test("project links: valid, unknown and malformed #work- fragments", async () => {
   const cases = [
-    ["#work-flowbank", { selected: "flowbank", drawer: null }],
+    ["#work-bankingsim", { selected: "bankingsim", drawer: null }],
     ["#work-esamarea", { selected: "erp", drawer: "esamarea" }],
     ["#work-not-a-project", { selected: "erp", drawer: null }],
     ["#work-%", { selected: "erp", drawer: null }],
@@ -291,7 +291,7 @@ test("themes: a choice is applied, stored, and kept across pages and reloads", a
     await page.waitFor(`document.documentElement.dataset.theme === "light"`);
     assert.equal(await page.evaluate(`localStorage.getItem("portfolio-theme")`), "light");
     assert.equal(await page.evaluate(`document.querySelector('[data-theme-choice="light"]').getAttribute("aria-pressed")`), "true");
-    await page.goto(`${base}/flowbank-one`);
+    await page.goto(`${base}/transactional-banking-simulator`);
     assert.equal(await page.evaluate("document.documentElement.dataset.theme"), "light");
     assert.equal(await page.evaluate(`document.querySelector('meta[name="theme-color"]').content`), "#f4f4f1");
     await page.click(`[data-theme-choice="dark"]`, { scroll: false });
@@ -360,9 +360,9 @@ test("404: served at a nested path with its styles and working links", async () 
     assert.ok(await page.evaluate(`getComputedStyle(document.body).fontFamily.includes("Instrument Sans")`), "the stylesheet loads at a nested path");
     assert.ok(await page.evaluate(`document.querySelector('.not-found a[href="/#work"]') !== null`));
   });
-  const redirect = await fetch(`${base}/flowbank-one.html`, { redirect: "manual" });
+  const redirect = await fetch(`${base}/transactional-banking-simulator.html`, { redirect: "manual" });
   assert.equal(redirect.status, 307);
-  assert.equal(redirect.headers.get("location"), "/flowbank-one");
+  assert.equal(redirect.headers.get("location"), "/transactional-banking-simulator");
   const sitemap = readFileSync(new URL("sitemap.xml", DIST), "utf8");
   assert.ok(!/\.html</.test(sitemap), "the sitemap lists clean URLs");
 });
@@ -372,8 +372,8 @@ test("a preview server without clean URLs still reaches every case study", async
   const origin = `http://127.0.0.1:${plain.address().port}`;
   try {
     await withPage({ width: 1440, height: 900 }, async (page) => {
-      await page.goto(`${origin}/flowbank-one`);
-      await page.waitFor(`location.pathname === "/flowbank-one.html" && document.readyState === "complete" && document.getElementById("case-title") !== null`, { timeout: 8000, message: "the 404 page did not forward to the case study" });
+      await page.goto(`${origin}/transactional-banking-simulator`);
+      await page.waitFor(`location.pathname === "/transactional-banking-simulator.html" && document.readyState === "complete" && document.getElementById("case-title") !== null`, { timeout: 8000, message: "the 404 page did not forward to the case study" });
       // A genuine 404 stays a 404.
       await page.goto(`${origin}/no-such-page`, { settle: 600 });
       assert.equal(await page.evaluate("location.pathname"), "/no-such-page");
@@ -441,15 +441,15 @@ test("transition names are unique on every page, and name the right things", asy
       await page.goto(`${base}/`);
       await page.waitFor(ready);
       assert.equal(await page.evaluate(`getComputedStyle(document.querySelector("#work-erp .sf-title")).viewTransitionName`), "vt-title-erp", "the panel's title is named");
-      assert.equal(await page.evaluate(`getComputedStyle(document.querySelector("#work-flowbank .sf-title")).viewTransitionName`), "none", "a hidden panel is not");
+      assert.equal(await page.evaluate(`getComputedStyle(document.querySelector("#work-bankingsim .sf-title")).viewTransitionName`), "none", "a hidden panel is not");
       // With a quick look open, its title and screenshot carry the names, and still only once.
       await page.click("#work-erp [data-open-file]");
       await page.waitFor(`document.querySelector("[data-drawer]").open && !document.documentElement.classList.contains("vt-quick-look")`);
       const open = await page.evaluate(transitionNames);
       assert.equal(new Set(open).size, open.length, `duplicates with the quick look open: ${open}`);
-      await page.goto(`${base}/flowbank-one`);
-      assert.equal(await page.evaluate(`getComputedStyle(document.querySelector(".case-index")).viewTransitionName`), "vt-title-flowbank");
-      assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('.case-proof [data-vt="shot"]')).viewTransitionName`), "vt-shot-flowbank");
+      await page.goto(`${base}/transactional-banking-simulator`);
+      assert.equal(await page.evaluate(`getComputedStyle(document.querySelector(".case-index")).viewTransitionName`), "vt-title-bankingsim");
+      assert.equal(await page.evaluate(`getComputedStyle(document.querySelector('.case-proof [data-vt="shot"]')).viewTransitionName`), "vt-shot-bankingsim");
     });
   }
 });
@@ -460,19 +460,19 @@ test("explorer to case study and back: a transition each way, history and select
     await throughTransition(page, async () => {
       await page.goto(`${base}/`);
       await page.waitFor(ready);
-      await page.click("#tab-flowbank");
-      await page.click(`#work-flowbank .sf-actions a[href="/flowbank-one"]`);
-      await page.waitFor(`location.pathname === "/flowbank-one" && document.readyState === "complete"`, { timeout: 8000 });
+      await page.click("#tab-bankingsim");
+      await page.click(`#work-bankingsim .sf-actions a[href="/transactional-banking-simulator"]`);
+      await page.waitFor(`location.pathname === "/transactional-banking-simulator" && document.readyState === "complete"`, { timeout: 8000 });
       return page.evaluate(`document.documentElement.classList.contains("vt-arrive")`);
     });
     await page.waitFor(`getComputedStyle(document.querySelector(".case-index")).opacity === "1"`);
-    // Back: the explorer, still on FlowBank One.
+    // Back: the explorer, still on Transactional Banking Simulator.
     await page.evaluate("history.back()");
     await page.waitFor(`location.pathname === "/" && document.readyState === "complete"`, { timeout: 8000 });
-    await page.waitFor(`document.getElementById("tab-flowbank")?.getAttribute("aria-selected") === "true"`, { message: "the explorer should still show FlowBank One" });
+    await page.waitFor(`document.getElementById("tab-bankingsim")?.getAttribute("aria-selected") === "true"`, { message: "the explorer should still show Transactional Banking Simulator" });
     // Forward: the case study again.
     await page.evaluate("history.forward()");
-    await page.waitFor(`location.pathname === "/flowbank-one" && document.readyState === "complete"`, { timeout: 8000 });
+    await page.waitFor(`location.pathname === "/transactional-banking-simulator" && document.readyState === "complete"`, { timeout: 8000 });
     assert.ok(await page.evaluate(`document.getElementById("case-title") !== null`));
     assert.deepEqual(page.errors(), []);
   });
@@ -493,13 +493,13 @@ test("case study pager: Next and Previous transition in their direction, and the
       if (await page.evaluate(`window.__revealed === "transition"`)) assert.ok(typed, `${control} should transition as ${type}`);
       return typed;
     });
-    await page.goto(`${base}/flowbank-one`);
-    await step("/flowbank-one", ".pager-next", "/procbeacon", "next");
-    await step("/procbeacon", ".pager-prev", "/flowbank-one", "prev");
-    // "Back to the explorer" lands on FlowBank One, at the explorer.
+    await page.goto(`${base}/transactional-banking-simulator`);
+    await step("/transactional-banking-simulator", ".pager-next", "/procbeacon", "next");
+    await step("/procbeacon", ".pager-prev", "/transactional-banking-simulator", "prev");
+    // "Back to the explorer" lands on Transactional Banking Simulator, at the explorer.
     await page.click(".pager-home");
     await page.waitFor(`location.pathname === "/" && ${ready}`, { timeout: 8000 });
-    await page.waitFor(`document.getElementById("tab-flowbank").getAttribute("aria-selected") === "true"`, { message: "the explorer should open on FlowBank One" });
+    await page.waitFor(`document.getElementById("tab-bankingsim").getAttribute("aria-selected") === "true"`, { message: "the explorer should open on Transactional Banking Simulator" });
     assert.equal(await page.evaluate("location.hash"), "#work");
     assert.deepEqual(page.errors(), []);
   });
@@ -745,11 +745,11 @@ test("double clicks and keys during transitions do nothing twice", async () => {
   });
 });
 
-/* ---------- Break it yourself: the FlowBank One and ProcBeacon simulations ---------- */
+/* ---------- Break it yourself: the Transactional Banking Simulator and ProcBeacon simulations ---------- */
 
 // Each scenario: how many steps it has, what it ends on, and one state on the way to check.
 const SIMS = {
-  "/flowbank-one": {
+  "/transactional-banking-simulator": {
     ordered: { steps: 6, end: { "res.committed": "2 of 2", "res.deadlocks": "0", "res.retries": "0", "res.answer": "both posted", "a.bal": "€85.00", "b.bal": "€115.00" }, probe: [2, `document.querySelector(".sim-graph").dataset.is === "t2" && document.querySelector('[data-of="a.wait"]').dataset.is === "T2"`] },
     crossed: { steps: 7, end: { "res.committed": "2 of 2", "res.deadlocks": "1", "res.retries": "1", "res.answer": "both posted", "a.bal": "€85.00", "b.bal": "€115.00" }, probe: [4, `document.querySelector(".sim-graph").dataset.is === "cycle" && document.querySelector('[data-of="a.lock"]').dataset.is === "T1" && document.querySelector('[data-of="b.lock"]').dataset.is === "T2"`] },
     held: { steps: 3, end: { "res.committed": "0 of 1", "res.deadlocks": "0", "res.retries": "0", "res.answer": "503 ACCOUNT_BUSY", "a.bal": "€100.00", "b.bal": "€100.00" }, probe: [1, `document.querySelector('[data-of="a.lock"]').dataset.is === "S" && document.querySelector(".sim-graph").dataset.is === "s"`] }
@@ -812,7 +812,7 @@ test("simulations: every scenario runs to its result, and Back, Reset and the st
 
 test("simulations: keyboard alone steps, jumps, plays and changes scenario, and focus stays put", async () => {
   await withPage({ width: 1440, height: 900 }, async (page) => {
-    await page.goto(`${base}/flowbank-one`);
+    await page.goto(`${base}/transactional-banking-simulator`);
     await page.waitFor(simLive);
     const step = async () => (await page.evaluate(simState)).step;
     await page.evaluate(`document.querySelector('[data-act="next"]').scrollIntoView({ block: "center" }); document.querySelector('[data-act="next"]').focus()`);
@@ -965,7 +965,7 @@ test("simulations: text keeps its contrast in every state, in both themes", asyn
 
 test("simulations: without JavaScript, or without sims.js, the transcript is the content", async () => {
   await withPage({ width: 390, height: 844, mobile: true, javaScript: false }, async (page) => {
-    for (const [url, counts] of [["/flowbank-one", [6, 7, 3]], ["/procbeacon", [5, 5, 3]]]) {
+    for (const [url, counts] of [["/transactional-banking-simulator", [6, 7, 3]], ["/procbeacon", [5, 5, 3]]]) {
       await page.goto(base + url);
       assert.equal(await page.evaluate(`getComputedStyle(document.querySelector(".sim-static")).display`), "grid", `${url}: transcript shown`);
       assert.equal(await page.evaluate(`getComputedStyle(document.querySelector(".sim-live")).display`), "none", `${url}: live view hidden`);
@@ -986,7 +986,7 @@ test("simulations: without JavaScript, or without sims.js, the transcript is the
 test("simulations: drawn from the first frame, so a slow sims.js moves nothing on a deep link", async () => {
   const engine = readFileSync(new URL("assets/sims.js", DIST), "utf8");
   for (const [width, height, mobile, cpu] of [[390, 844, true, 4], [1440, 900, false, 1]]) {
-    for (const url of ["/flowbank-one#sim-lock-order", "/procbeacon#sim-pid-reuse", "/flowbank-one#ledger"]) {
+    for (const url of ["/transactional-banking-simulator#sim-lock-order", "/procbeacon#sim-pid-reuse", "/transactional-banking-simulator#ledger"]) {
       await withPage({ width, height, mobile }, async (page) => {
         await page.call("Emulation.setCPUThrottlingRate", { rate: cpu });
         await page.intercept(/\/assets\/sims\.js$/, () => ({ status: 200, body: engine, headers: { "Content-Type": "text/javascript" }, delay: 1200 }));
@@ -1002,7 +1002,7 @@ test("simulations: reduced motion stills the waiting pulse, and the state is the
   const running = `document.getAnimations().filter((animation) => animation.playState === "running" && animation.effect?.target?.closest?.(".sim")).length`;
   for (const reducedMotion of [false, true]) {
     await withPage({ width: 1440, height: 900, reducedMotion }, async (page) => {
-      await page.goto(`${base}/flowbank-one#sim-lock-order`);
+      await page.goto(`${base}/transactional-banking-simulator#sim-lock-order`);
       await page.waitFor(simLive);
       await page.evaluate(`document.querySelector('.sim-rail[data-for="ordered"] [data-go="2"]').click(); 1`);
       await new Promise((resolve) => setTimeout(resolve, 150));
@@ -1294,22 +1294,22 @@ test("command palette: technologies, projects and topics lead to the right place
     const index = JSON.parse(readFileSync(new URL("assets/search-index.json", DIST), "utf8"));
     const techOf = (title) => index.items.find((item) => item.type === "project" && item.title === title)?.tags || "";
     let results = await query(page, "Java");
-    assert.ok(results.some((r) => r.title === "FlowBank One"), "Java: FlowBank One");
+    assert.ok(results.some((r) => r.title === "Transactional Banking Simulator"), "Java: Transactional Banking Simulator");
     for (const r of results.filter((r) => /project|case study/.test(r.kind))) assert.match(techOf(r.title), /\bJava\b/, `Java must not list ${r.title} (${techOf(r.title)})`);
     results = await query(page, "Spring Boot");
-    assert.equal(results[0].title, "FlowBank One");
+    assert.equal(results[0].title, "Transactional Banking Simulator");
     results = await query(page, "C#");
     assert.ok(results.some((r) => r.title === "ProcBeacon"), "C#: ProcBeacon");
     results = await query(page, "PostgreSQL");
-    assert.equal(results[0].title, "FlowBank One");
+    assert.equal(results[0].title, "Transactional Banking Simulator");
     results = await query(page, "PID reuse");
     assert.deepEqual([results[0].title, results[0].path], ["Process safety", "/procbeacon#safety"]);
     results = await query(page, "Deadlock");
-    assert.deepEqual([results[0].title, results[0].path], ["Ledger & concurrency", "/flowbank-one#ledger"]);
+    assert.deepEqual([results[0].title, results[0].path], ["Ledger & concurrency", "/transactional-banking-simulator#ledger"]);
     results = await query(page, "SLA");
     assert.equal(results[0].path, "/maintops#lifecycle");
     results = await query(page, "Authentication");
-    assert.ok(results.some((r) => r.path === "/flowbank-one#security"), "Authentication: FlowBank One's sessions and security");
+    assert.ok(results.some((r) => r.path === "/transactional-banking-simulator#security"), "Authentication: Transactional Banking Simulator's sessions and security");
     assert.ok(!results.some((r) => r.path === "/procbeacon#safety"), "and not ProcBeacon's process sessions");
     results = await query(page, "Gurmat Saanj");
     assert.deepEqual([results[0].title, results[0].path], ["Gurmat Saanj", "/gurmat-saanj"]);
@@ -1341,9 +1341,9 @@ test("command palette: finds a project by the further technologies its repositor
     }
     assert.equal(users("Playwright").length, 6, "six projects list Playwright");
     // A result found by a technology still shows the project's category, not its technologies.
-    const grafana = (await query(page, "Grafana")).find((r) => r.title === config.projects.flowbank.title);
-    assert.equal(await page.evaluate(`[...document.querySelectorAll(".pal-opt")].find((o) => o.querySelector(".pal-title").textContent === ${JSON.stringify(config.projects.flowbank.title)}).querySelector(".pal-sub").textContent`), config.projects.flowbank.category);
-    assert.equal(grafana.path, "/flowbank-one");
+    const grafana = (await query(page, "Grafana")).find((r) => r.title === config.projects.bankingsim.title);
+    assert.equal(await page.evaluate(`[...document.querySelectorAll(".pal-opt")].find((o) => o.querySelector(".pal-title").textContent === ${JSON.stringify(config.projects.bankingsim.title)}).querySelector(".pal-sub").textContent`), config.projects.bankingsim.category);
+    assert.equal(grafana.path, "/transactional-banking-simulator");
     // Nothing the repositories do not show: no project answers to these.
     for (const tech of ["Kubernetes", "ESXi", "VMware", "Postman"]) assert.deepEqual(projectsIn(await query(page, tech)), [], `${tech}: no project`);
     assert.deepEqual(page.errors(), []);
@@ -1401,7 +1401,7 @@ test("command palette: actions switch the theme, copy the email address and down
     let cvRequests = 0, italianRequests = 0;
     await page.intercept(/Gurmilan_Singh_CV_EN\.pdf$/, () => { cvRequests += 1; return { status: 200, body: "%PDF-1.4", headers: { "Content-Type": "application/pdf" } }; });
     await page.intercept(/Gurmilan_Singh_CV_IT\.pdf$/, () => { italianRequests += 1; return { status: 200, body: "%PDF-1.4", headers: { "Content-Type": "application/pdf" } }; });
-    await page.goto(`${base}/flowbank-one`);
+    await page.goto(`${base}/transactional-banking-simulator`);
     await page.call("Browser.grantPermissions", { origin: base, permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"] }).catch(() => {});
     const before = await page.evaluate("document.documentElement.dataset.theme");
     const other = before === "dark" ? "light" : "dark";
@@ -1459,7 +1459,7 @@ test("command palette: a combobox over a listbox, its choice and its count annou
     await page.goto(`${base}/`);
     await chord(page, "k", CTRL);
     await page.waitFor(paletteOpen);
-    await query(page, "flowbank");
+    await query(page, "banking");
     const aria = await page.evaluate(`(() => { const input = document.querySelector(".pal-input"); const list = document.getElementById(input.getAttribute("aria-controls")); const active = document.getElementById(input.getAttribute("aria-activedescendant"));
       return { role: input.getAttribute("role"), name: input.getAttribute("aria-label"), list: list?.getAttribute("role"), expanded: input.getAttribute("aria-expanded"), activeRole: active?.getAttribute("role"), activeSelected: active?.getAttribute("aria-selected"), selectedCount: document.querySelectorAll('[role="option"][aria-selected="true"]').length, dialogName: document.querySelector("dialog.palette").getAttribute("aria-label"), groups: [...list.querySelectorAll('[role="group"]')].every((group) => document.getElementById(group.getAttribute("aria-labelledby"))) }; })()`);
     assert.deepEqual(aria, { role: "combobox", name: "Search projects, technologies and decisions", list: "listbox", expanded: "true", activeRole: "option", activeSelected: "true", selectedCount: 1, dialogName: "Search the portfolio", groups: true });
@@ -1670,16 +1670,16 @@ test("hero to explorer: after it, choosing a system and a quick look work; durin
     assert.ok(!(await page.evaluate(`document.querySelector("[data-drawer]").open`)), "no quick look opened");
     // After: choose a system, the copy follows it, and its quick look opens and closes as ever.
     await scrollToY(page, Math.ceil(y1) + 1);
-    await page.click("#tab-flowbank");
-    await page.waitFor(`${selectedSystem} === "flowbank"`);
+    await page.click("#tab-bankingsim");
+    await page.waitFor(`${selectedSystem} === "bankingsim"`);
     await scrollToY(page, Math.round((y0 + y1) / 2));
     assert.deepEqual(await page.evaluate(floorsShown(".stack-morph")), await page.evaluate(floorsShown("[data-stage-scene]")), "the copy shows the chosen system and layer");
     await scrollToY(page, Math.ceil(y1) + 1);
-    await page.click("#work-flowbank [data-open-file]");
+    await page.click("#work-bankingsim [data-open-file]");
     await page.waitFor(`document.querySelector("[data-drawer]").open && document.querySelector("[data-drawer]").contains(document.activeElement)`);
     await page.key("Escape");
     await page.waitFor(`!document.querySelector("[data-drawer]").open`);
-    await page.waitFor(focused("#work-flowbank [data-open-file]"), { message: "focus did not return to the Quick look button" });
+    await page.waitFor(focused("#work-bankingsim [data-open-file]"), { message: "focus did not return to the Quick look button" });
     assert.deepEqual(page.errors(), []);
   });
 });
@@ -1868,8 +1868,8 @@ test("hero to explorer: reduced motion, no JavaScript, and missing browser APIs 
     await page.addInitScript("delete window.DOMMatrix;");
     await page.goto(`${base}/`, { settle: 1500 });
     await still(page, "without DOMMatrix");
-    await page.click("#tab-flowbank");
-    await page.waitFor(`${selectedSystem} === "flowbank"`);
+    await page.click("#tab-bankingsim");
+    await page.waitFor(`${selectedSystem} === "bankingsim"`);
     assert.deepEqual(page.errors(), []);
   });
   // Without requestIdleCallback or ResizeObserver it still runs (a timer builds the copy).
@@ -2136,12 +2136,12 @@ test("universe: a project is selected on its node, its label, the list or a rela
     assert.match((await page.evaluate(universeState)).said, /^Gurmat Saanj selected\. Related: .+\.$/, "and said, with what it relates to");
     await mouseClickAt(page, await page.evaluate(pointOnProject("esamarea", ".uv-tag")));
     assert.equal((await page.evaluate(universeState)).selected, "esamarea", "selected on its label");
-    await page.click('.uv-item[data-uv-key="flowbank"]');
+    await page.click('.uv-item[data-uv-key="bankingsim"]');
     s = await page.evaluate(universeState);
-    assert.equal(s.selected, "flowbank", "selected in the list");
+    assert.equal(s.selected, "bankingsim", "selected in the list");
     // Its relationships, each with what the two share and how, as configured.
-    const expected = config.universe.connections.filter(([a, b]) => a === "flowbank" || b === "flowbank");
-    assert.deepEqual(s.related.sort(), expected.map(([a, b]) => (a === "flowbank" ? b : a)).sort());
+    const expected = config.universe.connections.filter(([a, b]) => a === "bankingsim" || b === "bankingsim");
+    assert.deepEqual(s.related.sort(), expected.map(([a, b]) => (a === "bankingsim" ? b : a)).sort());
     assert.deepEqual(s.details.sort(), expected.map((link) => link[3]).sort());
     // A related project: selected, and focus moves to its name.
     await page.click(`[data-uv-related] .uv-rel-btn[data-uv-key="alfaaz"]`);
@@ -2164,7 +2164,7 @@ test("universe: a project is selected on its node, its label, the list or a rela
     }
     // A project without a configured public repository never shows a GitHub link.
     const privateKeys = ALL_KEYS.filter((key) => !config.projects[key].repository);
-    assert.ok(privateKeys.includes("flowbank") && !privateKeys.includes("orbit"), "FlowBank One is private, Orbit is public");
+    assert.ok(privateKeys.includes("opssemble") && !privateKeys.includes("bankingsim") && !privateKeys.includes("orbit"), "Opssemble is private; the banking simulator and Orbit are public");
     for (const key of privateKeys) {
       await page.evaluate(`document.querySelector('.uv-item[data-uv-key="${key}"]').click()`);
       assert.equal(await page.evaluate(`document.querySelectorAll('[data-uv-actions] a[href*="github.com"]').length`), 0, `${key}: no GitHub link`);
@@ -2180,8 +2180,8 @@ test("universe: domains, connections and shared technologies keep the map, the l
     await openUniverse(page);
     const domainOf = (key) => config.universe.projects[key].domain;
     const degree = (key) => config.universe.connections.filter(([a, b]) => a === key || b === key).length;
-    await page.click('.uv-item[data-uv-key="flowbank"]');
-    assert.equal((await page.evaluate(universeState)).links, degree("flowbank"), "by default, only the selected project's connections");
+    await page.click('.uv-item[data-uv-key="bankingsim"]');
+    assert.equal((await page.evaluate(universeState)).links, degree("bankingsim"), "by default, only the selected project's connections");
     await page.click("[data-uv-all]");
     assert.equal((await page.evaluate(universeState)).links, config.universe.connections.length, "or every one");
     // A domain: only its projects are in focus, the selection follows into it, and only
@@ -2208,7 +2208,7 @@ test("universe: domains, connections and shared technologies keep the map, the l
     assert.equal(s.links, 0, "connections step back while highlighting");
     await page.click("[data-uv-clear]");
     assert.deepEqual((await page.evaluate(universeState)).lit, []);
-    await page.click('.uv-item[data-uv-key="flowbank"]');
+    await page.click('.uv-item[data-uv-key="bankingsim"]');
     await page.click('[data-uv-lit="concept"][data-uv-id="concurrency"]');
     assert.deepEqual((await page.evaluate(universeState)).lit, Object.entries(config.universe.projects).filter(([, place]) => place.concepts.includes("concurrency")).map(([key]) => key).sort());
     await page.click('[data-uv-filter="business"]');
@@ -2232,7 +2232,7 @@ test("universe: a technology the repository shows (extraTech) is listed with the
     await page.goto(`${base}/#work`);
     await page.waitFor(`document.documentElement.classList.contains("workbench-ready")`);
     await openUniverse(page);
-    for (const [from, tech] of [["opssemble", "GitHub Actions"], ["esamarea", "Playwright"], ["flowbank", "Docker Compose"], ["maintops", "Groq"], ["orbit", "axe-core"]]) {
+    for (const [from, tech] of [["opssemble", "GitHub Actions"], ["esamarea", "Playwright"], ["bankingsim", "Docker Compose"], ["maintops", "Groq"], ["orbit", "axe-core"]]) {
       await page.click(`.uv-item[data-uv-key="${from}"]`);
       await page.click(`[data-uv-lit="tech"][data-uv-id="${tech}"]`);
       const s = await page.evaluate(universeState);
@@ -2500,7 +2500,7 @@ test("universe: five engineering domains, as configured: the filters, the list's
     await page.waitFor(`!!document.querySelector(".uv-svg .uv-label:not(.is-hidden)")`, { message: "the universe did not open from its link" });
     const domains = config.universe.domains;
     assert.deepEqual(domains.map((domain) => domain.name), ["Business & operations", "Backend & data", "Developer tools", "Personal & community", "Experiments & academic"]);
-    const expected = { business: ["erp", "maintops", "opssemble", "licenceManager"], backend: ["flowbank"], tools: ["procbeacon", "azlune"], personal: ["gurmat", "esamarea", "orbit", "alfaaz"], experiments: ["tonequill", "sird"] };
+    const expected = { business: ["erp", "maintops", "opssemble", "licenceManager"], backend: ["bankingsim"], tools: ["procbeacon", "azlune"], personal: ["gurmat", "esamarea", "orbit", "alfaaz"], experiments: ["tonequill", "sird"] };
     const shown = await page.evaluate(`({
       chips: [...document.querySelectorAll("[data-uv-filter]")].map((chip) => chip.textContent.trim()),
       groups: [...document.querySelectorAll(".uv-group")].map((group) => [group.querySelector(".uv-group-name").textContent.trim(), [...group.querySelectorAll(".uv-item")].map((item) => item.dataset.uvKey)]),
@@ -2511,12 +2511,12 @@ test("universe: five engineering domains, as configured: the filters, the list's
     assert.deepEqual(shown.groups, domains.map((domain) => [domain.name, expected[domain.id]]), "the list, by domain");
     for (const [domain, keys] of Object.entries(expected)) for (const key of keys) assert.equal(shown.nodes[key], domain, `${key} in ${domain}`);
     assert.equal(shown.rows, 1, "the domains fit one row at 1440px");
-    // FlowBank One: its engineering domain, with its status still its own.
-    await page.click('.uv-item[data-uv-key="flowbank"]');
+    // Transactional Banking Simulator: its engineering domain, with its status still its own.
+    await page.click('.uv-item[data-uv-key="bankingsim"]');
     assert.match(await page.evaluate(`document.querySelector("[data-uv-kicker]").textContent`), /^Backend & data/);
     assert.match(await page.evaluate(`document.querySelector("[data-uv-meta]").textContent`), /Learning project/);
     await page.click('[data-uv-filter="backend"]');
-    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll(".uv-node:not(.is-out)")].map((node) => node.dataset.key)`), ["flowbank"], "Backend & data holds FlowBank One");
+    assert.deepEqual(await page.evaluate(`[...document.querySelectorAll(".uv-node:not(.is-out)")].map((node) => node.dataset.key)`), ["bankingsim"], "Backend & data holds Transactional Banking Simulator");
     assert.deepEqual(page.errors(), []);
   });
 });
@@ -2623,7 +2623,7 @@ test("universe: the optimized drawing stays consistent (stems end at their nodes
     await page.goto(`${base}/#work`);
     await page.waitFor(`document.documentElement.classList.contains("workbench-ready")`);
     await openUniverse(page);
-    await page.click('.uv-item[data-uv-key="flowbank"]');
+    await page.click('.uv-item[data-uv-key="bankingsim"]');
     const consistent = `(() => {
       const number = "(-?[0-9.]+)";
       const pair = (text, re) => { const m = new RegExp(re).exec(text); return m ? [Number(m[1]), Number(m[2])] : null; };
@@ -2683,7 +2683,7 @@ test("universe: accessible names and states, relationships in words, contrast in
     await withPage({ width: 1440, height: 900, scheme }, async (page) => {
       await page.goto(`${base}/#work-universe`);
       await page.waitFor(`!!document.querySelector(".uv-svg .uv-label:not(.is-hidden)")`);
-      for (const key of ["flowbank", "tonequill", "procbeacon", "gurmat", "erp"]) {
+      for (const key of ["bankingsim", "tonequill", "procbeacon", "gurmat", "erp"]) {
         await page.evaluate(`document.querySelector('.uv-item[data-uv-key="${key}"]').click()`);
         const low = (await page.evaluate(contrast)).filter(([, value]) => value < 4.5);
         assert.deepEqual(low, [], `${scheme}, ${key} selected: text under 4.5:1`);
@@ -2917,8 +2917,8 @@ test("between the views: a new choice midway turns it round from where it is; qu
     // A link to a system while the map turns back into the model: that system, at once.
     await page.evaluate(`document.querySelector('[data-wb-view="architecture"]').click()`);
     await page.evaluate("__tick(20)");
-    await page.evaluate(`location.hash = "#work-flowbank"`);
-    await page.waitFor(`location.hash === "#work-flowbank" && document.querySelector('[role="tab"][aria-selected="true"]').dataset.wbTab === "flowbank"`, { message: "the link was not followed" });
+    await page.evaluate(`location.hash = "#work-bankingsim"`);
+    await page.waitFor(`location.hash === "#work-bankingsim" && document.querySelector('[role="tab"][aria-selected="true"]').dataset.wbTab === "bankingsim"`, { message: "the link was not followed" });
     s = await page.evaluate(viewNow);
     assert.deepEqual([s.view, s.universe, await page.evaluate(bridgingNow)], ["architecture", false, false], "Architecture, at once");
     assert.deepEqual(await page.evaluate(bridgeLeft), BLANK);

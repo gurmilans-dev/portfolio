@@ -1,5 +1,5 @@
 /*
- * "Break it yourself": two scripted simulations, one on the FlowBank One case study (lock
+ * "Break it yourself": two scripted simulations, one on the Transactional Banking Simulator case study (lock
  * order) and one on ProcBeacon's (PID reuse). Each is a sequence of steps taken from the
  * project's code and documents, never from a live system: no database, no process, no
  * request. The build renders everything from the data below:
@@ -18,7 +18,7 @@
 const esc = (value) => String(value ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* ---------- FlowBank One: two crossed transfers and the lock order ----------
+/* ---------- Transactional Banking Simulator: two crossed transfers and the lock order ----------
    Sources: AccountLockOrder and PostingService (backend/…/ledger/application), ADR-0005,
    LedgerConcurrencyIT (crossed transfers, lock timeout) and PERFORMANCE_REPORT §5.4. */
 
@@ -31,11 +31,11 @@ const lockStart = {
 const lockOrder = {
   id: "lock-order",
   title: "Cross two transfers, and try to make them deadlock",
-  note: "A replay of FlowBank's locking protocol, step by step, scripted from its code and tests. No database runs here and no money moves.",
+  note: "A replay of the simulator's locking protocol, step by step, scripted from its code and tests. No database runs here and no money moves.",
   labels: { plan: "planned", hidden: "", granted: "granted", waiting: "waiting", done: "committed", cancelled: "40P01", undone: "rolled back", skipped: "not run", busy: "55P03", held: "held", logged: "error" },
   scenarios: [
     {
-      id: "ordered", name: "In order", sub: "what FlowBank does",
+      id: "ordered", name: "In order", sub: "what the simulator does",
       rows: {
         t1: [["1", "FOR UPDATE · A"], ["2", "FOR UPDATE · B"], ["3", "check · post · commit"]],
         t2: [["1", "FOR UPDATE · A"], ["2", "FOR UPDATE · B"], ["3", "check · post · commit"]]
@@ -60,14 +60,14 @@ const lockOrder = {
       },
       start: { ...lockStart, "crossed.t1.4": "hidden", "crossed.t1.5": "hidden" },
       steps: [
-        { title: "Each locks its source first", say: "The same two transfers, but each locks its own source account first: the order FlowBank's rule forbids. The plans already cross, T1 wants A then B, T2 wants B then A." },
+        { title: "Each locks its source first", say: "The same two transfers, but each locks its own source account first: the order the simulator's rule forbids. The plans already cross, T1 wants A then B, T2 wants B then A." },
         { title: "T1 locks A", say: "T1 locks A, its source.", set: { "crossed.t1.1": "granted", "a.lock": "T1" } },
         { title: "T2 locks B", say: "T2 locks B, its source. Each transaction now holds one of the two accounts.", set: { "crossed.t2.1": "granted", "b.lock": "T2" } },
         { title: "T1 waits for B", say: "T1 asks for B and waits, because T2 holds it.", set: { "crossed.t1.2": "waiting", "b.wait": "T1", wait: "t1" } },
         { title: "T2 waits for A: deadlock", say: "T2 asks for A and waits, because T1 holds it. Each now waits for the other, a cycle that neither can leave on its own.", set: { "crossed.t2.2": "waiting", "a.wait": "T2", wait: "cycle" } },
         { title: "PostgreSQL cancels T1", say: "PostgreSQL detects the deadlock and cancels one of the two transactions, here T1, with SQLSTATE 40P01. T1 is rolled back, its lock on A is released, and T2 gets A.", set: { "crossed.t1.1": "undone", "crossed.t1.2": "cancelled", "crossed.t1.3": "skipped", "crossed.t2.2": "granted", "a.lock": "T2", "a.wait": "", "b.wait": "", wait: "", "res.deadlocks": "1" } },
         { title: "T2 commits", say: "T2 posts and commits.", set: { "crossed.t2.3": "done", "a.lock": "", "b.lock": "", "a.bal": "€110.00", "b.bal": "€90.00", "res.committed": "1 of 2" } },
-        { title: "FlowBank retries T1, once", say: "PostingService sees 40P01 in a transaction it owns, logs an error saying a lock order was violated, and runs T1 once more. Nothing is in the way now, so it commits. A second deadlock would not be retried: the request would fail.", set: { "crossed.t1.4": "logged", "crossed.t1.5": "done", "a.bal": "€85.00", "b.bal": "€115.00", "res.committed": "2 of 2", "res.retries": "1", "res.answer": "both posted" } }
+        { title: "The simulator retries T1, once", say: "PostingService sees 40P01 in a transaction it owns, logs an error saying a lock order was violated, and runs T1 once more. Nothing is in the way now, so it commits. A second deadlock would not be retried: the request would fail.", set: { "crossed.t1.4": "logged", "crossed.t1.5": "done", "a.bal": "€85.00", "b.bal": "€115.00", "res.committed": "2 of 2", "res.retries": "1", "res.answer": "both posted" } }
       ],
       result: "Both committed in the end, but only after a deadlock, a rollback, a retry and an error in the log."
     },
@@ -82,7 +82,7 @@ const lockOrder = {
         { title: "A is already locked", say: "T1 moves €25.00 from A to B, but another session, S, holds A and does not let go, as the integration test forces it. Every posting transaction first sets lock_timeout to 3 s for itself." },
         { title: "T1 waits for A", say: "T1 asks for A and waits. While it waits it holds a database connection, so the wait must have an end.", set: { "held.t1.1": "waiting", "a.wait": "T1", wait: "s" } },
         { title: "After 3 s: 55P03", say: "After 3 s PostgreSQL stops waiting with SQLSTATE 55P03, lock not available, and the whole transaction is rolled back. Nothing was written.", set: { "held.t1.1": "busy", "held.t1.2": "skipped", "a.wait": "", wait: "" } },
-        { title: "503 ACCOUNT_BUSY", say: "FlowBank answers 503 ACCOUNT_BUSY. The client can retry with the same idempotency key, so the transfer can never be applied twice. In the load test the connection pool's 2 s limit came first, so requests queued for a connection rather than for the lock.", set: { "res.answer": "503 ACCOUNT_BUSY" } }
+        { title: "503 ACCOUNT_BUSY", say: "The simulator answers 503 ACCOUNT_BUSY. The client can retry with the same idempotency key, so the transfer can never be applied twice. In the load test the connection pool's 2 s limit came first, so requests queued for a connection rather than for the lock.", set: { "res.answer": "503 ACCOUNT_BUSY" } }
       ],
       result: "Nothing committed and nothing changed: a retryable 503 after 3 s, instead of a wait without end."
     }

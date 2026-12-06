@@ -503,10 +503,12 @@ export function caseIndex(key) {
   return `<span class="case-index" data-vt="title" style="--vt-title: vt-title-${key}">${label}</span>`;
 }
 
-/* The status fact: the maturity badge, then any public action. */
-export function caseStatus(key) {
+/* The status fact: the maturity badge, then any public action. "key:beside-source" is a case study with its
+   own Source fact, which carries the GitHub action, so Status leaves it out. */
+export function caseStatus(arg) {
+  const [key, mode] = arg.split(":");
   const project = projectByKey(key);
-  return `<span class="badge ${esc(project.statusClass)}">${esc(project.status)}</span>${storeLink(project)}${githubLink(project)}`;
+  return `<span class="badge ${esc(project.statusClass)}">${esc(project.status)}</span>${storeLink(project)}${mode === "beside-source" ? "" : githubLink(project)}`;
 }
 
 /* The source fact: the GitHub action once the repository is public, its plain label until then. */

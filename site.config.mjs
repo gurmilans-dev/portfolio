@@ -22,7 +22,7 @@ export const siteConfig = {
   pages: [
     { file: "index.html", priority: "1.0", indexed: true },
     { file: "erp-case-study.html", priority: "0.8", indexed: true },
-    { file: "flowbank-one.html", priority: "0.8", indexed: true },
+    { file: "transactional-banking-simulator.html", priority: "0.8", indexed: true },
     { file: "procbeacon.html", priority: "0.8", indexed: true },
     { file: "maintops.html", priority: "0.8", indexed: true },
     { file: "gurmat-saanj.html", priority: "0.8", indexed: true },
@@ -129,10 +129,10 @@ export const siteConfig = {
       primaryImageAlt: "",
       primaryImageCaption: ""
     },
-    flowbank: {
+    bankingsim: {
       order: 2,
-      title: "FlowBank One",
-      shortTitle: "FlowBank One",
+      title: "Transactional Banking Simulator",
+      shortTitle: "Banking Simulator",
       category: "Simulated banking platform · Java",
       lead: "A simulated digital bank built to learn transactional systems properly: a double-entry ledger, transfers that cannot be applied twice, rotating sessions, and load tests that check the books afterwards.",
       summary: "Simulated bank: double-entry ledger, idempotent transfers, measured under load.",
@@ -145,16 +145,15 @@ export const siteConfig = {
       extraTech: ["Docker Compose", "Testcontainers", "Flyway", "Spring Modulith", "Micrometer", "Prometheus", "Grafana", "GitHub Actions", "Playwright"],
       status: "Learning project",
       statusClass: "badge-learning",
-      caseStudy: "flowbank-one.html",
-      shareCard: "assets/social/flowbank-one.png", // scripts/social-cards.mjs
-      // Private for now. Paste the public GitHub URL here when the repository is published.
-      repository: "",
+      caseStudy: "transactional-banking-simulator.html",
+      shareCard: "assets/social/transactional-banking-simulator.png", // scripts/social-cards.mjs
+      repository: "https://github.com/gurmilans-dev/transactional-banking-simulator",
       demo: "",
       meta: {
         role: "Sole developer",
         context: "Simulated bank",
         focus: "Ledger · concurrency · idempotency",
-        evidence: "355 backend tests · measured load tests"
+        evidence: "375 backend tests · measured load tests"
       },
       system: {
         head: "Every transfer is a debit and a credit, and a retry never moves money twice.",
@@ -163,7 +162,7 @@ export const siteConfig = {
           ["Four-step transfer", "React and TypeScript. The access token lives only in memory; a double click sends one request, and a transfer with no answer is checked by its key, never resent."],
           ["Modular monolith", "Spring Boot with eight modules whose boundaries a Spring Modulith test enforces. Paths that lock two accounts lock them in one fixed order, so crossed transfers do not deadlock on them."],
           ["Double-entry ledger", "PostgreSQL. A deferred constraint trigger rejects any transfer whose debits and credits differ; the application can insert ledger rows but never rewrite them."],
-          ["355 tests · k6 · metrics", "144 unit and 211 integration tests against a real PostgreSQL container, k6 load tests followed by twelve accounting checks, and local Prometheus metrics in two Grafana dashboards."]
+          ["375 tests · k6 · metrics", "160 unit and 215 integration tests against a real PostgreSQL container, k6 load tests followed by twelve accounting checks, and local Prometheus metrics in two Grafana dashboards."]
         ],
         architecture: [
           ["React SPA", "Token in memory · 4-step transfer"],
@@ -179,52 +178,52 @@ export const siteConfig = {
             ["Trade-off", "Writers to one busy account queue behind each other; the load test showed that queue holding pool connections, an open issue."]
           ]
         },
-        evidence: "144 unit and 211 integration tests pass with ./mvnw verify, the integration tests against a real PostgreSQL container. Load-tested with k6 on a laptop: 600 concurrent €1 withdrawals from a €100 account accept exactly 100.",
+        evidence: "Public repository under MIT. 160 unit and 215 integration tests pass with ./mvnw verify, the integration tests against a real PostgreSQL container, and GitHub Actions runs them on every push. Load-tested with k6 on a laptop: 600 concurrent €1 withdrawals from a €100 account accept exactly 100.",
         boundary: "No real money, no regulated service and no production deployment. Load figures come from one laptop and are not production capacity."
       },
-      primaryImage: "assets/flowbank/flowbank-dashboard.png",
-      primaryImageAvif: "assets/flowbank/flowbank-dashboard.avif",
-      primaryImageWebp: "assets/flowbank/flowbank-dashboard.webp",
+      primaryImage: "assets/banking-simulator/banking-simulator-dashboard.png",
+      primaryImageAvif: "assets/banking-simulator/banking-simulator-dashboard.avif",
+      primaryImageWebp: "assets/banking-simulator/banking-simulator-dashboard.webp",
       primaryImageWidth: 1440,
       primaryImageHeight: 900,
-      primaryImageAlt: "FlowBank One dashboard for the demo user Giulia: available balance, money in and out this month, spending by category and the latest movements",
-      primaryImageCaption: "The demo user's dashboard, running locally with generated history: balance, money in and out this month, spending by category and the latest movements. The interface is Italian.",
-      statementImage: "assets/flowbank/flowbank-statement.png",
-      statementImageAvif: "assets/flowbank/flowbank-statement.avif",
-      statementImageWebp: "assets/flowbank/flowbank-statement.webp",
+      primaryImageAlt: "Banking Simulator dashboard for a demo user: available balance, money in and out this month, spending by category and the latest movements",
+      primaryImageCaption: "A demo user's dashboard, running locally: balance, money in and out this month, spending by category and the latest movements. The interface is Italian.",
+      statementImage: "assets/banking-simulator/banking-simulator-statement.png",
+      statementImageAvif: "assets/banking-simulator/banking-simulator-statement.avif",
+      statementImageWebp: "assets/banking-simulator/banking-simulator-statement.webp",
       statementImageWidth: 1440,
       statementImageHeight: 900,
-      statementImageAlt: "FlowBank One statement as a ledger: each movement shows its entry number, date, description, category, amount and the balance after it",
+      statementImageAlt: "The statement as a ledger: each movement shows its entry number, date, description, category, amount and the balance after it",
       statementImageCaption: "The statement reads straight from the ledger: each row carries its entry number and the balance after it.",
-      transferImage: "assets/flowbank/flowbank-transfer-check.png",
-      transferImageAvif: "assets/flowbank/flowbank-transfer-check.avif",
-      transferImageWebp: "assets/flowbank/flowbank-transfer-check.webp",
+      transferImage: "assets/banking-simulator/banking-simulator-transfer-check.png",
+      transferImageAvif: "assets/banking-simulator/banking-simulator-transfer-check.avif",
+      transferImageWebp: "assets/banking-simulator/banking-simulator-transfer-check.webp",
       transferImageWidth: 1440,
       transferImageHeight: 900,
       transferImageAlt: "Second of four transfer steps: the payee shown by first name and initial only, with amount, source account, available balance and balance after the transfer",
       transferImageCaption: "Step two of four: the payee is confirmed by a masked name before anything is sent.",
-      analyticsImage: "assets/flowbank/flowbank-analytics.png",
-      analyticsImageAvif: "assets/flowbank/flowbank-analytics.avif",
-      analyticsImageWebp: "assets/flowbank/flowbank-analytics.webp",
+      analyticsImage: "assets/banking-simulator/banking-simulator-analytics.png",
+      analyticsImageAvif: "assets/banking-simulator/banking-simulator-analytics.avif",
+      analyticsImageWebp: "assets/banking-simulator/banking-simulator-analytics.webp",
       analyticsImageWidth: 1440,
-      analyticsImageHeight: 700,
+      analyticsImageHeight: 900,
       analyticsImageAlt: "Spending analysis: monthly total, payments, spending by category and money in and out over six months",
       analyticsImageCaption: "Spending analysis, computed from a projection that the transactional outbox keeps up to date.",
-      mobileImage: "assets/flowbank/flowbank-mobile-dashboard.png",
-      mobileImageAvif: "assets/flowbank/flowbank-mobile-dashboard.avif",
-      mobileImageWebp: "assets/flowbank/flowbank-mobile-dashboard.webp",
+      mobileImage: "assets/banking-simulator/banking-simulator-mobile-dashboard.png",
+      mobileImageAvif: "assets/banking-simulator/banking-simulator-mobile-dashboard.avif",
+      mobileImageWebp: "assets/banking-simulator/banking-simulator-mobile-dashboard.webp",
       mobileImageWidth: 780,
       mobileImageHeight: 1688,
-      mobileImageAlt: "FlowBank One dashboard on a phone, with the bottom navigation bar",
+      mobileImageAlt: "The dashboard on a phone, with the bottom navigation bar",
       mobileImageCaption: "The same dashboard on a phone.",
       // From the repository's docs/assets/screenshots/grafana-technical.webp, cropped below Grafana's
       // toolbar (its environment selector and its link to the other dashboard); otherwise unchanged.
-      grafanaImage: "assets/flowbank/flowbank-grafana-technical.png",
-      grafanaImageAvif: "assets/flowbank/flowbank-grafana-technical.avif",
-      grafanaImageWebp: "assets/flowbank/flowbank-grafana-technical.webp",
+      grafanaImage: "assets/banking-simulator/banking-simulator-grafana-technical.png",
+      grafanaImageAvif: "assets/banking-simulator/banking-simulator-grafana-technical.avif",
+      grafanaImageWebp: "assets/banking-simulator/banking-simulator-grafana-technical.webp",
       grafanaImageWidth: 1440,
       grafanaImageHeight: 944,
-      grafanaImageAlt: "FlowBank One's technical Grafana dashboard, labelled in Italian: one reachable instance, requests per second, a 0% share of server errors and p95 latency, then requests by outcome, latency percentiles, error responses by status and p95 latency per endpoint",
+      grafanaImageAlt: "The simulator's technical Grafana dashboard, labelled in Italian: one reachable instance, requests per second, a 0% share of server errors and p95 latency, then requests by outcome, latency percentiles, error responses by status and p95 latency per endpoint",
       grafanaImageCaption: "The technical dashboard during a local run with simulated traffic, reading the backend's Prometheus metrics. The interface is Italian."
     },
     procbeacon: {
@@ -959,7 +958,7 @@ export const siteConfig = {
       // "Server-side roles", "Validation + role checks", "daily internal operations", "Commercial software".
       erp: { domain: "business", position: [-145, 70, -145], concepts: ["authorization", "workflow", "commercial"] },
       // "Paths that lock two accounts lock them in one fixed order", "transfers that cannot be applied twice", "the application can insert ledger rows but never rewrite them", "A deferred constraint trigger rejects any transfer whose debits and credits differ", "load tests", "local Prometheus metrics in two Grafana dashboards".
-      flowbank: { domain: "backend", position: [136, 115, -118], concepts: ["concurrency", "idempotency", "appendOnly", "integrity", "loadTesting", "observability"] },
+      bankingsim: { domain: "backend", position: [136, 115, -118], concepts: ["concurrency", "idempotency", "appendOnly", "integrity", "loadTesting", "observability"] },
       // "checks a process's identity again before it ends it", "for developers".
       procbeacon: { domain: "tools", position: [-205, -4, 90], concepts: ["processIdentity", "devTools"] },
       // "request and triage through assignment ... SLA", "Services own authorization", "Lifecycle changes add events that the code only ever inserts", "optional AI assistance that cannot change a ticket on its own".
@@ -988,10 +987,10 @@ export const siteConfig = {
       ["erp", "maintops", "Server-side authorization", "Both check roles on the server rather than in the browser: Business Platform's API validates input and checks roles; MaintOps runs authorization inside the same transaction as the change."],
       // MaintOps: "optional AI assistance that cannot change a ticket on its own", "A triage suggestion stays pending until a supervisor accepts it". Opssemble: "Optional assistance, no write authority". (Their shared React, Fastify and MySQL stay findable by technology.)
       ["maintops", "opssemble", "AI assistance without write authority", "Both add optional LLM assistance behind server-side limits, and neither lets it change records on its own: MaintOps screens input with Prompt Guard and holds a triage suggestion until a supervisor accepts it; Opssemble's assistant has no write authority, so every change goes through the normal endpoints."],
-      ["flowbank", "maintops", "Append-only records", "Both keep history by adding rows rather than rewriting them: FlowBank's database role cannot update or delete ledger rows, while in MaintOps it is the application code that only ever inserts lifecycle events."],
-      ["flowbank", "alfaaz", "Concurrency control", "FlowBank takes account locks in one fixed order so crossed transfers do not deadlock on them; Alfaaz uses optimistic concurrency and refuses a save whose version is out of date."],
-      ["flowbank", "sird", "Java", "Both are written in Java: Java 21 with Spring Boot for a backend, Java 17 with JavaFX for a desktop simulation."],
-      ["flowbank", "tonequill", "Data integrity checks", "Both verify data before trusting it: FlowBank's database rejects any transfer whose debits and credits differ; ToneQuill checks a CRC32 on every packet and writes a file only when its SHA-256 matches."],
+      ["bankingsim", "maintops", "Append-only records", "Both keep history by adding rows rather than rewriting them: the banking simulator's database role cannot update or delete ledger rows, while in MaintOps it is the application code that only ever inserts lifecycle events."],
+      ["bankingsim", "alfaaz", "Concurrency control", "The banking simulator takes account locks in one fixed order so crossed transfers do not deadlock on them; Alfaaz uses optimistic concurrency and refuses a save whose version is out of date."],
+      ["bankingsim", "sird", "Java", "Both are written in Java: Java 21 with Spring Boot for a backend, Java 17 with JavaFX for a desktop simulation."],
+      ["bankingsim", "tonequill", "Data integrity checks", "Both verify data before trusting it: the banking simulator's database rejects any transfer whose debits and credits differ; ToneQuill checks a CRC32 on every packet and writes a file only when its SHA-256 matches."],
       ["procbeacon", "licenceManager", "C# and .NET", "Both are built in C# and .NET: a WPF desktop tool, and a client-server component in commercial software."],
       ["procbeacon", "azlune", "Developer tooling", "Two tools for a developer's working day: ProcBeacon shows which process holds a port and whether it is safe to stop; Azlune is a keyboard-first new tab with local developer tools."],
       ["gurmat", "orbit", "Cross-device synchronization", "Gurmat Saanj keeps the projector and every connected viewer on the same line during a live session; Orbit synchronizes signed-in devices through its API."],
