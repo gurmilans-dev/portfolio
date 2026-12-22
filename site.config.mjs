@@ -504,21 +504,21 @@ export const siteConfig = {
       // deploy/staging/compose.yml, .github/workflows/ci.yml and deploy-staging.yml,
       // playwright.config.js with e2e/critical/*.spec.js.
       extraTech: ["Groq", "Ollama", "Docker Compose", "GitHub Actions", "Playwright"],
-      status: "Academic project",
-      statusClass: "badge-academic",
+      status: "Personal project",
+      statusClass: "badge-personal",
       caseStudy: "opssemble.html",
       shareCard: "assets/social/opssemble.png", // scripts/social-cards.mjs
       repository: "",
       demo: "",
       meta: {
         role: "End-to-end developer",
-        context: "University final project",
+        context: "Personal project",
         focus: "Event roles · live updates · scoped access · optional AI",
         evidence: "334 backend and 149 frontend tests · CI release gate"
       },
       system: {
         head: "Which parts of an event aren't ready, and why.",
-        intro: "Opssemble was my university final project: an application for running live events. Areas hold tasks, problems on site become exceptions with a severity, and readiness is computed from what is still open.",
+        intro: "Opssemble is a personal project: an application for running live events. Areas hold tasks, problems on site become exceptions with a severity, and readiness is computed from what is still open.",
         layers: [
           ["Readiness dashboard", "React and MUI. Readiness, blockers and open exceptions per area, a mobile My Shift queue, and QR area workspaces for on-site staff."],
           ["Role on every write", "Fastify feature modules. Owner, coordinator, operator and viewer are checked server-side on every write; event-scoped Server-Sent Events push changes live."],

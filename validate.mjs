@@ -269,14 +269,14 @@ if ((opssemble.match(/data-case-variant="opssemble"/g) || []).length !== 1) fail
 if ((opssemble.match(/class="technical-artifact\b/g) || []).length !== 1) fail("opssemble.html: expected exactly one token-lifecycle artefact");
 for (const required of [
   "Server-side role boundary", "owner, coordinator, operator, viewer", "SHA-256", "HttpOnly",
-  "no high or critical exception open", "university final project", "AI assistance", "revocable",
-  "Server-Sent Events", "Academic project", "Not deployed publicly", "feature flag"
+  "no high or critical exception open", "personal project", "AI assistance", "revocable",
+  "Server-Sent Events", "Personal project", "Not deployed publicly", "feature flag"
 ]) {
   if (!opssemble.includes(required)) fail(`opssemble.html: missing implemented-behaviour evidence: ${required}`);
 }
-// A university final project that has not been launched, and is no longer being prepared for a pilot.
+// A personal project that has not been launched, and is no longer being prepared for a pilot.
 if (/pilot/i.test(opssemble) || /pilot/i.test(siteConfig.projects.opssemble.status)) fail("opssemble: the pilot status is outdated");
-// An academic project, not deployed publicly: no production or scale theatre.
+// A personal project, not deployed publicly: no production or scale theatre.
 if (/production-ready|enterprise-grade|battle-tested|% ?uptime|99\.\d|\d+[,\d]* (active )?users|customers/i.test(opssemble)) fail("opssemble.html: unsupported production, scale or usage claim");
 
 // Transactional Banking Simulator: a simulated bank. It must say so, and its load figures must carry their conditions.
