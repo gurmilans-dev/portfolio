@@ -2986,11 +2986,16 @@ test("between the views: a scroll carries the model and the map together; a resi
     await interrupt("universe", () => page.evaluate(`document.querySelector('[data-theme-choice="${theme}"]').click()`), "a new theme");
     await interrupt("architecture", () => page.call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }), "reduced motion");
     await page.call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+    // A media query's change is announced with the next frame drawn, and a hidden page draws none:
+    // that change lands now, not after the next bridge has begun (where it would end it at once).
+    await page.evaluate(drawFrames);
     // Another tab, opened first (opening it brings it to the front), then this page in front again.
     const other = await browser.newPage({ width: 800, height: 600 });
     try {
       await page.call("Page.bringToFront");
       await page.waitFor(`document.visibilityState === "visible"`);
+      // (And anything else held while it was hidden is announced before the bridge begins.)
+      await page.evaluate(drawFrames);
       // (A hidden page draws no frames: it is brought back before the next steps wait for one.)
       await interrupt("universe", async () => { await other.call("Page.bringToFront"); await page.waitFor(`document.visibilityState === "hidden"`); }, "a hidden page", async () => { await page.call("Page.bringToFront"); await page.waitFor(`document.visibilityState === "visible"`); });
     } finally {
