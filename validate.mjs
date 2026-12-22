@@ -385,8 +385,8 @@ for (const [file, width, height, label] of declaredImages) {
 
 // Update the approved checksum whenever a résumé is intentionally revised.
 for (const [file, expectedHash] of Object.entries({
-  "Gurmilan_Singh_CV_EN.pdf": "7425CB6D7D876B083BADB66B31D111A3A8E618CB554187886D5D396426179E05",
-  "Gurmilan_Singh_CV_IT.pdf": "C991952711FE56C250447FDDF2D57FD34A0D60592FFB611E4E083B4887C09C0B"
+  "Gurmilan_Singh_CV_EN.pdf": "1ED03381A9021500BD6001702DD2F4E795B755CAF746A48E5F4FADD53FD307D3",
+  "Gurmilan_Singh_CV_IT.pdf": "3F9F9BCDBD53A66F7C1497A4167AD8E3150D9F78203AA89AE979DD2B07F97D77"
 })) {
   const bytes = await fs.readFile(path.resolve(file)).catch(() => null);
   const actualHash = bytes ? createHash("sha256").update(bytes).digest("hex").toUpperCase() : "";
