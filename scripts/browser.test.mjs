@@ -161,6 +161,31 @@ test("quick look from Also built: focus returns to the row's Quick look, still v
   });
 });
 
+test("quick look: every system, featured or Also built, shows its file in the drawer, on a wide screen and a phone", async () => {
+  for (const [width, height, mobile] of [[1440, 900, false], [390, 844, true]]) {
+    await withPage({ width, height, mobile }, async (page) => {
+      await page.goto(`${base}/`);
+      await page.waitFor(`document.querySelector("[data-workbench]").classList.contains("wb-ready")`);
+      const order = await page.evaluate(`[...document.querySelectorAll("[data-wb-tab]"), ...document.querySelectorAll("[data-wb-also]")].map((el) => el.dataset.wbTab || el.dataset.wbAlso)`);
+      assert.ok(order.length > 6, "the featured systems and Also built");
+      // Opened from the first Also built row, then through every system with the arrow keys.
+      await page.click(`[data-wb-also="${order[6]}"]`);
+      for (let i = 0; i < order.length; i++) {
+        const key = order[(6 + i) % order.length];
+        if (i) await page.key("ArrowRight");
+        await page.waitFor(`document.querySelector("[data-drawer-body] #work-${key}") !== null`, { message: `${width}px: ${key} was not moved into the quick look` });
+        // In it, and to be seen: the file itself, its title and its text (not an empty panel).
+        await page.waitFor(visible(`[data-drawer-body] #work-${key}`), { message: `${width}px: ${key}'s quick look is empty` });
+        assert.ok(await page.evaluate(visible(`[data-drawer-body] #work-${key} .sf-title`)), `${width}px: ${key}'s title is not shown`);
+        assert.ok(await page.evaluate(`document.querySelector("[data-drawer-body] #work-${key}").innerText.trim().length > 200`), `${width}px: ${key}'s quick look shows no text`);
+      }
+      await page.key("Escape");
+      await page.waitFor(`!document.querySelector("[data-drawer]").open`);
+      assert.deepEqual(page.errors(), []);
+    });
+  }
+});
+
 test("quick look opened by a link: closing it focuses the row of the system shown", async () => {
   await withPage({ width: 1440, height: 900 }, async (page) => {
     await page.goto(`${base}/#work-azlune`);

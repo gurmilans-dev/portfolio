@@ -730,7 +730,8 @@ code { font-family: var(--mono); font-size: .86em; padding: .08em .36em; backgro
 :is(.wb-pending, .workbench-ready) .wb-stage { grid-area: stage; display: block; position: relative; height: clamp(340px, min(112vw, 100svh - var(--header-h) - 12px), 560px); border-block: 1px solid var(--line); background: radial-gradient(60% 55% at 50% 60%, var(--glow-2) 0%, var(--bg) 72%); overflow: hidden; }
 :is(.wb-pending, .workbench-ready) .wb-files { grid-area: files; display: block; padding: 24px var(--pad) 40px; }
 :is(.wb-pending, .workbench-ready) .system-file { padding: 0; border: 0; background: none; }
-:is(.wb-pending, .workbench-ready) .system-file:not(.is-current), :is(.wb-pending, .workbench-ready) .wb-files .sf-dossier, :is(.wb-pending, .workbench-ready) .wb-files .sf-shot { display: none; }
+/* (Only the explorer's files: a file moved into the quick look is shown there whichever it is.) */
+:is(.wb-pending, .workbench-ready) .workbench .system-file:not(.is-current), :is(.wb-pending, .workbench-ready) .wb-files .sf-dossier, :is(.wb-pending, .workbench-ready) .wb-files .sf-shot { display: none; }
 :is(.wb-pending, .workbench-ready) .sf-head .sf-title { font-size: clamp(1.9rem, 2.4vw, 2.1rem); }
 
 /* Under 1280px the systems are tiles in a grid, and the pointer to "Also built" shares the
